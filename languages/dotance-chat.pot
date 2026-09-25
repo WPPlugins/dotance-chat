@@ -1,0 +1,1537 @@
+# Copyright (C) 2026 Usman
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotance Chat 3.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dotance-chat\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-23T19:04:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: dotance-chat\n"
+
+#. Plugin Name of the plugin
+#: dotance-chat.php
+#: includes/admin/class-dotance-chat-admin.php:84
+#: includes/admin/class-dotance-chat-admin.php:85
+#: includes/admin/views/dashboard.php:27
+msgid "Dotance Chat"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: dotance-chat.php
+msgid "https://dotance.com/plugins/dotance-chat/"
+msgstr ""
+
+#. Description of the plugin
+#: dotance-chat.php
+msgid "An AI chatbot that answers visitors only from your own pages, links the sources it used, captures leads, and shows what your site cannot answer."
+msgstr ""
+
+#. Author of the plugin
+#: dotance-chat.php
+msgid "Usman"
+msgstr ""
+
+#. Author URI of the plugin
+#: dotance-chat.php
+msgid "https://dotance.com"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:95
+#: includes/admin/class-dotance-chat-admin.php:96
+#: includes/admin/views/help-page.php:93
+#: includes/admin/views/leads-page.php:45
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:104
+#: includes/admin/class-dotance-chat-admin.php:105
+msgid "Setup guide"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:113
+#: includes/admin/class-dotance-chat-admin.php:114
+#: includes/admin/views/help-page.php:97
+msgid "Index"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:122
+#: includes/admin/class-dotance-chat-admin.php:123
+#: includes/admin/views/help-page.php:101
+msgid "Questions"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:131
+#: includes/admin/class-dotance-chat-admin.php:132
+#: includes/admin/views/help-page.php:105
+msgid "Conversations"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:140
+#: includes/admin/class-dotance-chat-admin.php:141
+#: includes/admin/views/help-page.php:109
+msgid "Pinned answers"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:149
+#: includes/admin/class-dotance-chat-admin.php:150
+#: includes/admin/views/help-page.php:113
+#: includes/admin/views/settings-page.php:393
+msgid "Leads"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:158
+#: includes/admin/class-dotance-chat-admin.php:159
+#: includes/admin/views/help-page.php:117
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:218
+msgid "Starting…"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:219
+msgid "Indexing…"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:220
+msgid "Rate limited — waiting before the next batch…"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:221
+msgid "Cancelled."
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:222
+msgid "The request failed."
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:223
+msgid "Testing…"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:224
+msgid "Asking…"
+msgstr ""
+
+#. translators: 1: posts done, 2: posts total.
+#: includes/admin/class-dotance-chat-admin.php:226
+#, php-format
+msgid "%1$d of %2$d posts"
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:365
+msgid "The conversation log is empty. Leads and pinned answers were not touched."
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:408
+msgid "Pinned answer removed."
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:418
+msgid "Pinned answer saved. It will be used before the AI is asked."
+msgstr ""
+
+#: includes/admin/class-dotance-chat-admin.php:482
+#: includes/admin/class-dotance-chat-settings-page.php:104
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#. translators: %s: provider name.
+#: includes/admin/class-dotance-chat-settings-page.php:155
+#, php-format
+msgid "Your %s key works."
+msgstr ""
+
+#. translators: 1: provider name, 2: the provider's own message.
+#: includes/admin/class-dotance-chat-settings-page.php:169
+#, php-format
+msgid "The %1$s key was saved but the provider rejected it: %2$s If your browser filled that box in for you, clear it and paste the key again."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:20
+#: includes/admin/views/report-page.php:22
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:21
+#: includes/admin/views/report-page.php:23
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:22
+#: includes/admin/views/report-page.php:24
+msgid "Last 90 days"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:23
+#: includes/admin/views/report-page.php:25
+msgid "All time"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:27
+msgid "Every intent"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:28
+msgid "Answered"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:29
+msgid "Buying intent"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:30
+msgid "Asked for a person"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:31
+msgid "Unanswered"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:37
+msgid "Dotance Chat — Conversations"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:44
+msgid "Every question a visitor has asked, and the answer they were given. This is what your visitors actually want to know — the Questions screen only shows the ones that failed."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:50
+msgid "The conversation log is switched off, so nothing new is being recorded."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:52
+#: includes/admin/views/dashboard.php:77
+#: includes/admin/views/report-page.php:47
+msgid "Turn it on in Settings"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:61
+msgid "Showing one visitor's conversation, oldest question at the bottom."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:62
+msgid "Show everything again"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:80
+#: includes/admin/views/conversations-page.php:131
+msgid "Intent"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:89
+#: includes/admin/views/conversations-page.php:91
+msgid "Search questions and answers"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:93
+msgid "Filter"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:97
+msgid "Clear filters"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:105
+msgid "Nothing matches that"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:106
+msgid "Try a wider period, or clear the filters."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:108
+msgid "No questions yet"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:109
+msgid "Once visitors start using the chat, every question and answer appears here."
+msgstr ""
+
+#. translators: %s: number of recorded exchanges.
+#: includes/admin/views/conversations-page.php:117
+#, php-format
+msgid "%s recorded question."
+msgid_plural "%s recorded questions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/conversations-page.php:126
+#: includes/admin/views/leads-page.php:41
+msgid "When"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:127
+#: includes/admin/views/index-page.php:118
+#: includes/admin/views/pins-page.php:75
+#: includes/admin/views/report-page.php:105
+#: includes/class-dotance-chat-privacy.php:201
+msgid "Question"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:128
+#: includes/admin/views/pins-page.php:76
+#: includes/class-dotance-chat-privacy.php:205
+msgid "Answer"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:129
+#: includes/admin/views/leads-page.php:44
+#: includes/class-dotance-chat-privacy.php:159
+#: includes/class-dotance-chat-privacy.php:209
+#: includes/leads/class-dotance-chat-leads.php:280
+msgid "Page"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:130
+msgid "Match"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:161
+#: includes/admin/views/report-page.php:130
+msgid "Pin an answer"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:165
+msgid "See the whole conversation"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:210
+msgid "Keeping this tidy"
+msgstr ""
+
+#. translators: %s: number of days.
+#: includes/admin/views/conversations-page.php:216
+#, php-format
+msgid "Recorded questions are deleted after %s day."
+msgid_plural "Recorded questions are deleted after %s days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/conversations-page.php:221
+msgid "Recorded questions are kept for ever. If your visitors are in the EU, consider setting a limit."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:223
+msgid "Change it in Settings"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:227
+msgid "To export or delete one person's records, use WordPress's own privacy tools. Dotance Chat answers both, matching on the email address that person left in the chat."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:228
+msgid "Export personal data"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:229
+msgid "Erase personal data"
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:233
+msgid "Delete every recorded question and answer? Leads and pinned answers are kept. This cannot be undone."
+msgstr ""
+
+#: includes/admin/views/conversations-page.php:236
+msgid "Delete every recorded question"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:30
+msgid "Dotance Chat answers your visitors from the pages you have already written, and tells you what they asked that you could not answer."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:34
+msgid "New here? The setup guide walks through the whole thing in four steps."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:35
+msgid "Open the setup guide"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:41
+msgid "passages indexed"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:45
+#: includes/admin/views/index-page.php:40
+msgid "pages covered"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:49
+#: includes/admin/views/report-page.php:75
+msgid "questions asked"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:53
+#: includes/admin/views/leads-page.php:34
+#: includes/admin/views/report-page.php:87
+msgid "leads captured"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:57
+msgid "tokens this month"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:63
+msgid "Next step"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:66
+msgid "Dotance Chat needs an API key before it can read your content."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:67
+#: includes/admin/views/index-page.php:23
+msgid "Add one in Settings"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:71
+msgid "Your content has not been read yet, so there is nothing to answer from."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:72
+#: includes/admin/views/index-page.php:53
+msgid "Build the index"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:76
+msgid "Everything is ready, but visitors cannot see the chat yet."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:84
+msgid "Health"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:89
+msgid "Chat on your site"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:92
+msgid "Visible to visitors"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:94
+msgid "Hidden"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:99
+msgid "API key"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:102
+msgid "Saved"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:104
+msgid "Missing"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:109
+msgid "Key storage"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:112
+msgid "Encrypted"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:114
+msgid "Stored as plain text — this server has no OpenSSL"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:119
+msgid "Database"
+msgstr ""
+
+#. translators: %d: number of tables.
+#: includes/admin/views/dashboard.php:126
+#, php-format
+msgid "All %d tables installed"
+msgstr ""
+
+#. translators: %s: table names.
+#: includes/admin/views/dashboard.php:136
+#, php-format
+msgid "Missing: %s"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:145
+msgid "Version"
+msgstr ""
+
+#. translators: 1: plugin version, 2: database version, 3: PHP version, 4: WordPress version.
+#: includes/admin/views/dashboard.php:150
+#, php-format
+msgid "Dotance Chat %1$s · database %2$s · PHP %3$s · WordPress %4$s"
+msgstr ""
+
+#: includes/admin/views/help-page.php:34
+msgid "Done"
+msgstr ""
+
+#: includes/admin/views/help-page.php:40
+msgid "Dotance Chat — Setup guide"
+msgstr ""
+
+#: includes/admin/views/help-page.php:43
+msgid "Four steps, about ten minutes, most of which is waiting for your content to be read. You need one thing before you start: a free API key."
+msgstr ""
+
+#: includes/admin/views/help-page.php:47
+msgid "Get a free API key"
+msgstr ""
+
+#: includes/admin/views/help-page.php:49
+msgid "Dotance Chat uses an AI service to write answers, and you pay that service directly — there is no account with us and no fee to us. Google AI Studio gives you a Gemini key free, and its free allowance covers a small site."
+msgstr ""
+
+#: includes/admin/views/help-page.php:53
+msgid "Get a Gemini key"
+msgstr ""
+
+#: includes/admin/views/help-page.php:55
+msgid "OpenAI and Anthropic keys work too. Anthropic can write answers but cannot read your content, so it needs one of the others alongside it."
+msgstr ""
+
+#: includes/admin/views/help-page.php:60
+msgid "Paste the key into Settings"
+msgstr ""
+
+#: includes/admin/views/help-page.php:62
+msgid "Settings → Connection. Paste the key and save. Dotance Chat checks it with the provider straight away and tells you if it was refused, so you find a typo now rather than a week later."
+msgstr ""
+
+#: includes/admin/views/help-page.php:64
+msgid "Open Settings"
+msgstr ""
+
+#: includes/admin/views/help-page.php:68
+msgid "Let Dotance Chat read your content"
+msgstr ""
+
+#: includes/admin/views/help-page.php:70
+msgid "Index → Index new and changed content. Your posts and pages are split into passages and read once. Keep the tab open while it runs; if you close it the progress is saved and the button carries on where it stopped."
+msgstr ""
+
+#: includes/admin/views/help-page.php:73
+msgid "From then on it keeps itself up to date: edit a page and only that page is read again."
+msgstr ""
+
+#: includes/admin/views/help-page.php:75
+msgid "Open Index"
+msgstr ""
+
+#: includes/admin/views/help-page.php:79
+msgid "Try it, then switch it on"
+msgstr ""
+
+#: includes/admin/views/help-page.php:81
+msgid "The Index screen has a \"Try a question\" box. Ask it something a visitor would ask. You will see the answer and the pages it came from, exactly as a visitor would — and nothing is public yet."
+msgstr ""
+
+#: includes/admin/views/help-page.php:84
+msgid "Happy with it? Settings → Widget → \"Show the chat widget to visitors\". That is the switch that puts the chat on your site."
+msgstr ""
+
+#: includes/admin/views/help-page.php:88
+msgid "What each screen is for"
+msgstr ""
+
+#: includes/admin/views/help-page.php:94
+msgid "The numbers, and whether anything still needs setting up."
+msgstr ""
+
+#: includes/admin/views/help-page.php:98
+msgid "Read your content, and test a question before visitors see the chat."
+msgstr ""
+
+#: includes/admin/views/help-page.php:102
+msgid "What visitors asked that your content could not answer. Each one is a page worth writing."
+msgstr ""
+
+#: includes/admin/views/help-page.php:106
+msgid "Every question and answer, searchable. You can follow one visitor's whole conversation."
+msgstr ""
+
+#: includes/admin/views/help-page.php:110
+msgid "Wording that must never change — prices, refund terms, opening hours. Given back word for word, before any AI is asked."
+msgstr ""
+
+#: includes/admin/views/help-page.php:114
+msgid "People who left their details in the chat. They are emailed to you as they arrive."
+msgstr ""
+
+#: includes/admin/views/help-page.php:118
+msgid "Key and models, what to index, how answers behave, the widget, leads, and how long records are kept."
+msgstr ""
+
+#: includes/admin/views/help-page.php:123
+msgid "If something is not right"
+msgstr ""
+
+#: includes/admin/views/help-page.php:126
+msgid "The chat says it cannot answer"
+msgstr ""
+
+#: includes/admin/views/help-page.php:128
+msgid "That is the plugin behaving correctly: nothing on your site matched the question closely enough, so it says so rather than inventing something. Check the Questions screen — it lists exactly these, and each one is either a page to write or a page that is too thin. For an answer you do not want to write a page for, pin it."
+msgstr ""
+
+#: includes/admin/views/help-page.php:131
+msgid "The chat is not on my site"
+msgstr ""
+
+#: includes/admin/views/help-page.php:133
+msgid "Three things switch it off: the widget setting itself, an empty index, and a missing key. The Status screen names whichever one it is. If you use a caching plugin, clear the cache after switching it on."
+msgstr ""
+
+#: includes/admin/views/help-page.php:136
+msgid "An answer is wrong or out of date"
+msgstr ""
+
+#: includes/admin/views/help-page.php:138
+msgid "The answer came from your own pages, so the page is usually what is out of date. Edit it and Dotance Chat re-reads it on its own. If the wording matters, pin the answer instead."
+msgstr ""
+
+#: includes/admin/views/help-page.php:141
+msgid "What will this cost?"
+msgstr ""
+
+#: includes/admin/views/help-page.php:143
+msgid "Whatever your AI provider charges your own account — the plugin is free. Reading your content is a one-off per page; after that you only pay for questions. Settings has a monthly token budget: set it and the chat stops rather than running up a bill, and pinned answers cost nothing at all to serve."
+msgstr ""
+
+#: includes/admin/views/help-page.php:149
+msgid "Dotance Chat Pro adds drafted answers for the questions your site cannot answer, a full design customiser, lead webhooks, CSV export and custom AI endpoints."
+msgstr ""
+
+#: includes/admin/views/help-page.php:150
+#: includes/admin/views/report-page.php:38
+msgid "About Dotance Chat Pro"
+msgstr ""
+
+#: includes/admin/views/index-page.php:16
+msgid "Dotance Chat — Index"
+msgstr ""
+
+#: includes/admin/views/index-page.php:21
+msgid "Dotance Chat needs an API key before it can index anything."
+msgstr ""
+
+#: includes/admin/views/index-page.php:30
+msgid "Dotance Chat reads your published pages and turns them into passages it can search. Do this once, then it keeps itself up to date as you edit."
+msgstr ""
+
+#: includes/admin/views/index-page.php:36
+msgid "passages"
+msgstr ""
+
+#: includes/admin/views/index-page.php:44
+msgid "dimensions"
+msgstr ""
+
+#: includes/admin/views/index-page.php:48
+msgid "index size"
+msgstr ""
+
+#. translators: 1: current batch size, 2: configured maximum.
+#: includes/admin/views/index-page.php:60
+#, php-format
+msgid "Your provider rate-limited a larger request, so Dotance Chat is embedding %1$d passages at a time instead of %2$d. It works back up on its own — you do not need to do anything."
+msgstr ""
+
+#. translators: 1: provider, 2: model, 3: dimensions.
+#: includes/admin/views/index-page.php:73
+#, php-format
+msgid "Locked to %1$s / %2$s at %3$s dimensions. Changing the embedding model requires a full re-index."
+msgstr ""
+
+#. translators: %s: chunk ceiling.
+#: includes/admin/views/index-page.php:88
+#, php-format
+msgid "This index holds more than %s chunks. Retrieval compares every one of them in PHP, so answers will get slower from here. It still works — just keep an eye on it."
+msgstr ""
+
+#: includes/admin/views/index-page.php:102
+msgid "Index new and changed content"
+msgstr ""
+
+#: includes/admin/views/index-page.php:104
+msgid "This deletes every stored chunk and embeds the whole site again. Continue?"
+msgstr ""
+
+#: includes/admin/views/index-page.php:105
+msgid "Rebuild from scratch"
+msgstr ""
+
+#: includes/admin/views/index-page.php:107
+msgid "Stop"
+msgstr ""
+
+#: includes/admin/views/index-page.php:111
+msgid "Keep this tab open while indexing runs. If you close it, the progress is saved — come back and press the button again to carry on."
+msgstr ""
+
+#: includes/admin/views/index-page.php:114
+msgid "Try a question"
+msgstr ""
+
+#: includes/admin/views/index-page.php:115
+msgid "Asks the live endpoint exactly as a visitor would, so you can see what the index actually answers before the widget goes on the site."
+msgstr ""
+
+#: includes/admin/views/index-page.php:119
+msgid "What are your opening hours?"
+msgstr ""
+
+#: includes/admin/views/index-page.php:120
+msgid "Ask"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:17
+msgid "Dotance Chat — Leads"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:21
+msgid "No leads yet"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:22
+msgid "When someone asks about pricing, booking or speaking to a person, the chat offers them a short form. Whatever they fill in lands here, and in your inbox."
+msgstr ""
+
+#: includes/admin/views/leads-page.php:25
+msgid "Lead capture is switched off"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:26
+msgid "Turn it on"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:42
+msgid "Who"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:43
+#: includes/class-dotance-chat-privacy.php:158
+#: includes/leads/class-dotance-chat-leads.php:277
+msgid "Message"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:96
+msgid "Handled"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:98
+msgid "New"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:102
+msgid "Reopen"
+msgstr ""
+
+#: includes/admin/views/leads-page.php:102
+msgid "Mark handled"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:19
+msgid "Dotance Chat — Pinned answers"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:26
+msgid "Some answers should never be re-worded: prices, refund terms, opening hours. Pin one here and Dotance Chat gives it back exactly as written, before the AI is asked — instantly, and without spending anything."
+msgstr ""
+
+#: includes/admin/views/pins-page.php:30
+msgid "Edit pinned answer"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:30
+msgid "Add a pinned answer"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:39
+msgid "When someone asks"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:43
+msgid "How much does it cost?"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:47
+msgid "Wording does not have to match exactly — questions that mean the same thing will use this answer too."
+msgstr ""
+
+#: includes/admin/views/pins-page.php:48
+msgid "Without an API key this matches the exact wording only. Add a key in Settings and re-save to match similar questions too."
+msgstr ""
+
+#: includes/admin/views/pins-page.php:54
+msgid "Always answer"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:57
+msgid "Written exactly as the visitor will see it."
+msgstr ""
+
+#: includes/admin/views/pins-page.php:63
+msgid "Save changes"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:63
+msgid "Pin this answer"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:65
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:77
+msgid "Used"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:78
+msgid "Matching"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:90
+msgid "Exact wording only"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:92
+msgid "Exact and similar"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:97
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/views/pins-page.php:104
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/views/report-page.php:29
+msgid "Dotance Chat — Questions"
+msgstr ""
+
+#: includes/admin/views/report-page.php:32
+msgid "What visitors asked that your content could not answer. Each of these is a page you could write, or a page that exists but does not say enough."
+msgstr ""
+
+#: includes/admin/views/report-page.php:37
+msgid "Dotance Chat Pro drafts the answer to any question on this list from your own content, ready to pin or save as a draft post."
+msgstr ""
+
+#: includes/admin/views/report-page.php:45
+msgid "The conversation log is switched off, so this report will stay empty."
+msgstr ""
+
+#: includes/admin/views/report-page.php:79
+msgid "still unanswered"
+msgstr ""
+
+#: includes/admin/views/report-page.php:83
+msgid "average match"
+msgstr ""
+
+#: includes/admin/views/report-page.php:94
+msgid "Nobody has asked anything yet"
+msgstr ""
+
+#: includes/admin/views/report-page.php:95
+msgid "Once visitors start using the chat, every question your content could not answer shows up here — grouped, counted, and ready to fix."
+msgstr ""
+
+#: includes/admin/views/report-page.php:97
+msgid "Nothing left unanswered"
+msgstr ""
+
+#: includes/admin/views/report-page.php:98
+msgid "Every question asked in this period was covered by your content. Anything you fix drops off this list automatically."
+msgstr ""
+
+#: includes/admin/views/report-page.php:106
+#: includes/class-dotance-chat-privacy.php:213
+msgid "Asked"
+msgstr ""
+
+#: includes/admin/views/report-page.php:107
+msgid "Best match"
+msgstr ""
+
+#: includes/admin/views/report-page.php:108
+msgid "Why"
+msgstr ""
+
+#: includes/admin/views/report-page.php:109
+msgid "Last asked"
+msgstr ""
+
+#: includes/admin/views/report-page.php:133
+msgid "Search content"
+msgstr ""
+
+#: includes/admin/views/report-page.php:142
+msgid "Nothing in the index came close"
+msgstr ""
+
+#: includes/admin/views/report-page.php:143
+msgid "Content matched but did not answer it"
+msgstr ""
+
+#. translators: %s: score floor.
+#: includes/admin/views/report-page.php:165
+#, php-format
+msgid "A question counts as unanswered when nothing scored above %s, or when the assistant said it could not answer. \"Content matched but did not answer it\" usually means the page exists but is too thin."
+msgstr ""
+
+#. translators: %s: row cap.
+#: includes/admin/views/report-page.php:197
+#, php-format
+msgid "Only the most recent %s logged questions are grouped, so older ones are not shown."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:19
+msgid "Dotance Chat — Settings"
+msgstr ""
+
+#. translators: 1: provider, 2: model, 3: dimensions.
+#: includes/admin/views/settings-page.php:29
+#, php-format
+msgid "The existing index was built with %1$s / %2$s at %3$s dimensions. Vectors from a different model cannot be compared, so indexing will ask you to rebuild before it runs again."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:42
+msgid "Connection"
+msgstr ""
+
+#. translators: %s: provider name.
+#: includes/admin/views/settings-page.php:53
+#, php-format
+msgid "%s API key"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:64
+msgid "Not set"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:68
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:70
+msgid "A key is stored. Leave empty to keep it."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:72
+msgid "Stored encrypted, using your site salts."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:79
+#: includes/admin/views/settings-page.php:195
+msgid "Answers"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:90
+msgid "Provider and model used to write answers."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:95
+msgid "Indexing"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:109
+msgid "Provider and model used to build the index. Anthropic cannot do this."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:114
+msgid "Vector size"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:119
+msgid "768 keeps the index small enough for shared hosting. Larger vectors are slightly more accurate and use proportionally more memory. Changing this needs a full re-index."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:136
+msgid "Check"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:138
+msgid "Test keys"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:140
+msgid "Save first — this tests the stored keys, and it costs nothing."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:146
+msgid "Content"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:150
+msgid "What to index"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:164
+msgid "Passage size"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:169
+msgid "words, overlapping by"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:173
+msgid "Content is split into passages of about this length. Changing it means re-indexing to take effect."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:177
+msgid "Batch size"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:182
+msgid "posts per step, embedding"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:186
+msgid "passages per request"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:188
+msgid "Lower the first if your host times out during indexing. The second is a maximum, not a target: if your API plan refuses a request that size, Dotance Chat sends smaller ones until they go through and then works back up."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:199
+msgid "House rules"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:203
+msgid "Added to the instructions Dotance Chat already gives the model. Tone, what to mention, what to avoid."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:207
+msgid "When nothing matches"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:212
+msgid "Shown instead of an answer when nothing in your content is close enough. No AI request is made in that case."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:216
+msgid "Match threshold"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:221
+msgid "Below this similarity a passage is ignored. Raise it if answers wander, lower it if Dotance Chat says \"I could not find that\" too often."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:225
+msgid "Passages used"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:230
+msgid "at most, and no more than"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:234
+msgid "from any one page"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:238
+msgid "Answer length"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:243
+msgid "tokens, temperature"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:247
+msgid "Keep the temperature low. Answers should come from your content, not from imagination."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:251
+msgid "Conversation log"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:258
+msgid "Record questions and answers"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:261
+msgid "Needed for the report of questions your site could not answer."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:262
+msgid "See what has been recorded"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:267
+msgid "Keep records for"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:272
+msgid "days"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:274
+msgid "Recorded questions older than this are deleted once a day. 0 keeps them for ever. Leads are never touched by this."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:281
+msgid "Spending"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:289
+msgid "This month"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:289
+#: includes/admin/views/settings-page.php:303
+msgid "tokens"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:290
+msgid "Questions answered"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:292
+msgid "Budget used"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:298
+msgid "Monthly limit"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:305
+msgid "A hard ceiling on what Dotance Chat can spend per month. When it is reached the assistant stops answering and indexing pauses until the new month — nothing else on your site is affected. You are emailed at 80%. Leave at 0 for no limit."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:312
+msgid "Widget"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:316
+msgid "On the site"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:323
+msgid "Show the chat widget to visitors"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:328
+msgid "Header"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:333
+#: includes/class-dotance-chat-widget.php:98
+msgid "Ask us anything"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:337
+msgid "First message"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:341
+msgid "Shown before the visitor types anything. Leave empty for no greeting."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:345
+msgid "Colour"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:351
+msgid "Bottom right"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:352
+msgid "Bottom left"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:357
+msgid "Credit"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:364
+msgid "Show a small \"Dotance Chat by Dotance\" line at the bottom of the chat"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:366
+msgid "Off by default. Visitors see nothing about Dotance Chat unless you turn this on."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:370
+msgid "Theme"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:373
+msgid "Light"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:374
+msgid "Dark"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:375
+msgid "Match the visitor's device"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:397
+msgid "Capture"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:404
+msgid "Offer a contact form when a visitor shows buying intent"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:409
+msgid "Notify"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:415
+msgid "Where new leads are emailed. Defaults to the site admin address."
+msgstr ""
+
+#: includes/admin/views/settings-page.php:431
+msgid "Questions per hour"
+msgstr ""
+
+#: includes/admin/views/settings-page.php:436
+msgid "Per visitor, to protect your API bill. 0 removes the limit."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-http.php:125
+msgid "The request could not be completed."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-http.php:196
+msgid "The AI provider returned a response that could not be read."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-http.php:225
+msgid "Rate limit reached."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-http.php:227
+msgid "The API key was rejected."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/ai/class-dotance-chat-http.php:230
+#, php-format
+msgid "The AI provider returned HTTP %d."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-anthropic.php:44
+#: includes/ai/class-dotance-chat-provider-factory.php:42
+msgid "Anthropic Claude"
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-anthropic.php:66
+msgid "Anthropic does not provide embeddings. Choose Gemini or OpenAI for indexing."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-anthropic.php:79
+#: includes/ai/class-dotance-chat-provider-anthropic.php:102
+#: includes/ai/class-dotance-chat-provider-base.php:112
+#: includes/ai/class-dotance-chat-provider-gemini.php:101
+#: includes/ai/class-dotance-chat-provider-gemini.php:124
+#: includes/ai/class-dotance-chat-provider-openai.php:140
+#: includes/ai/class-dotance-chat-provider-openai.php:163
+msgid "No API key is set for this provider."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-anthropic.php:173
+#: includes/ai/class-dotance-chat-provider-gemini.php:289
+#: includes/ai/class-dotance-chat-provider-openai.php:342
+msgid "The answer was cut off before any text was produced. Raise the answer length limit."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-anthropic.php:174
+#: includes/ai/class-dotance-chat-provider-gemini.php:290
+#: includes/ai/class-dotance-chat-provider-openai.php:343
+msgid "The provider returned an empty answer."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-base.php:116
+msgid "Nothing was passed to embed."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-base.php:121
+msgid "Empty text cannot be embedded."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-factory.php:32
+#: includes/ai/class-dotance-chat-provider-gemini.php:48
+msgid "Google Gemini"
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-factory.php:37
+#: includes/ai/class-dotance-chat-provider-openai.php:87
+msgid "OpenAI"
+msgstr ""
+
+#. translators: %s: provider slug.
+#: includes/ai/class-dotance-chat-provider-factory.php:64
+#, php-format
+msgid "Unknown AI provider: %s"
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-factory.php:71
+msgid "No model is configured for this provider."
+msgstr ""
+
+#. translators: %s: provider name.
+#: includes/ai/class-dotance-chat-provider-factory.php:124
+#, php-format
+msgid "%s cannot produce embeddings. Choose a different provider for indexing."
+msgstr ""
+
+#. translators: %s: provider name.
+#: includes/ai/class-dotance-chat-provider-factory.php:200
+#, php-format
+msgid "No API key is saved for %s."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-gemini.php:182
+#: includes/ai/class-dotance-chat-provider-openai.php:222
+msgid "The embeddings response did not match the request."
+msgstr ""
+
+#: includes/ai/class-dotance-chat-provider-gemini.php:192
+#: includes/ai/class-dotance-chat-provider-openai.php:232
+msgid "The provider returned an empty embedding."
+msgstr ""
+
+#. translators: %s: provider block reason.
+#: includes/ai/class-dotance-chat-provider-gemini.php:267
+#, php-format
+msgid "The provider refused to answer (%s)."
+msgstr ""
+
+#: includes/chat/class-dotance-chat-chat.php:44
+#: includes/chat/class-dotance-chat-retriever.php:27
+msgid "Ask a question first."
+msgstr ""
+
+#: includes/chat/class-dotance-chat-chat.php:61
+msgid "The assistant is unavailable for the rest of this month."
+msgstr ""
+
+#: includes/chat/class-dotance-chat-chat.php:550
+msgid "I could not find that on this site. Try asking in different words, or get in touch and a person will help."
+msgstr ""
+
+#: includes/chat/class-dotance-chat-pins.php:220
+msgid "A pinned answer needs both a question and an answer."
+msgstr ""
+
+#: includes/chat/class-dotance-chat-retriever.php:43
+msgid "The question could not be embedded."
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:48
+#: includes/class-dotance-chat-privacy.php:64
+msgid "Dotance Chat chat and leads"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:155
+#: includes/class-dotance-chat-widget.php:108
+#: includes/leads/class-dotance-chat-leads.php:273
+msgid "Name"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:156
+#: includes/class-dotance-chat-widget.php:109
+#: includes/leads/class-dotance-chat-leads.php:274
+msgid "Email"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:157
+#: includes/leads/class-dotance-chat-leads.php:275
+msgid "Phone"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:176
+msgid "Submitted"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:182
+msgid "Dotance Chat leads"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:197
+msgid "Dotance Chat conversations"
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:231
+msgid "When a visitor uses the chat on this site, the question they typed, the answer given, the page they were on and the time are stored in this site's own database. No name, email address or IP address is stored with it."
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:232
+msgid "The question and the matching passages from this site are sent to the AI provider configured for this site so an answer can be written. That provider is named in the plugin settings."
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:233
+msgid "If a visitor fills in the chat's contact form, the name, email address, phone number and message they entered are stored as a lead and emailed to the site owner."
+msgstr ""
+
+#: includes/class-dotance-chat-privacy.php:234
+msgid "Chat records can be set to delete themselves automatically after a chosen number of days."
+msgstr ""
+
+#: includes/class-dotance-chat-rest.php:207
+msgid "This chat session expired. Reload the page and try again."
+msgstr ""
+
+#: includes/class-dotance-chat-rest.php:312
+#: includes/class-dotance-chat-widget.php:113
+msgid "Thank you — we will be in touch shortly."
+msgstr ""
+
+#: includes/class-dotance-chat-rest.php:326
+msgid "That request could not be processed."
+msgstr ""
+
+#: includes/class-dotance-chat-rest.php:334
+msgid "That is a lot of questions in one hour. Please try again later."
+msgstr ""
+
+#: includes/class-dotance-chat-rest.php:377
+msgid "Key accepted."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-dotance-chat-usage.php:191
+#, php-format
+msgid "Dotance Chat has used most of this month's budget on %s"
+msgstr ""
+
+#. translators: 1: tokens used, 2: budget, 3: settings URL.
+#: includes/class-dotance-chat-usage.php:194
+#, php-format
+msgid ""
+"Dotance Chat has used %1$s of its %2$s token budget this month.\n"
+"\n"
+"When the budget runs out the assistant stops answering until next month, and indexing pauses. Nothing else on your site is affected.\n"
+"\n"
+"Raise or remove the limit here:\n"
+"%3$s"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:100
+msgid "Open chat"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:101
+msgid "Close chat"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:102
+msgid "Type your question…"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:103
+msgid "Send"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:104
+msgid "Thinking…"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:105
+msgid "Read more"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:106
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:107
+msgid "Leave your details and a person will get back to you."
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:110
+msgid "Phone (optional)"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:111
+msgid "Anything else? (optional)"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:112
+msgid "Send details"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:114
+msgid "No thanks"
+msgstr ""
+
+#: includes/class-dotance-chat-widget.php:117
+msgid "Dotance Chat by Dotance"
+msgstr ""
+
+#. translators: 1: locked provider, 2: locked model, 3: locked dimensions.
+#: includes/index/class-dotance-chat-indexer.php:163
+#, php-format
+msgid "This index was built with %1$s / %2$s at %3$d dimensions. Vectors from a different model cannot be compared, so changing it needs a full re-index."
+msgstr ""
+
+#: includes/index/class-dotance-chat-indexer.php:266
+msgid "Indexing cancelled."
+msgstr ""
+
+#: includes/index/class-dotance-chat-indexer.php:283
+msgid "Indexing complete."
+msgstr ""
+
+#: includes/index/class-dotance-chat-indexer.php:392
+msgid "This month's token budget is spent, so indexing has stopped. Raise the limit in Settings, or wait for the new month."
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/index/class-dotance-chat-indexer.php:441
+#, php-format
+msgid "A chunk could not be saved for post %d."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:40
+msgid "Lead capture is switched off."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:45
+msgid "That form could not be submitted."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:51
+msgid "That was too quick. Please try again."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:55
+msgid "Too many submissions from here. Please try again later."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:68
+msgid "The message could not be saved. Please try again."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:98
+msgid "Please add your name."
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:102
+msgid "Please add a valid email address."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/leads/class-dotance-chat-leads.php:270
+#, php-format
+msgid "New lead from %s"
+msgstr ""
+
+#: includes/leads/class-dotance-chat-leads.php:281
+msgid "Conversation"
+msgstr ""

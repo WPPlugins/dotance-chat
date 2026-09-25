@@ -59,7 +59,7 @@ function dotance_chat_step_head( int $number, string $title, bool $done ): void 
 	<div class="dotance-chat-card">
 		<?php dotance_chat_step_head( 2, __( 'Paste the key into Settings', 'dotance-chat' ), $has_key ); ?>
 		<p>
-			<?php esc_html_e( 'Settings → Connection. Paste the key and save. Dotance Chat checks it with the provider straight away and tells you if it was refused, so you find a typo now rather than a week later.', 'dotance-chat' ); ?>
+			<?php esc_html_e( 'Open the Settings screen and find the Connection section. Paste the key and save. Dotance Chat checks it with the provider straight away and tells you if it was refused, so you find a typo now rather than a week later.', 'dotance-chat' ); ?>
 		</p>
 		<p><a class="button <?php echo $has_key ? '' : 'button-primary'; ?>" href="<?php echo esc_url( $dotance_chat_settings_url ); ?>"><?php esc_html_e( 'Open Settings', 'dotance-chat' ); ?></a></p>
 	</div>
@@ -67,7 +67,7 @@ function dotance_chat_step_head( int $number, string $title, bool $done ): void 
 	<div class="dotance-chat-card">
 		<?php dotance_chat_step_head( 3, __( 'Let Dotance Chat read your content', 'dotance-chat' ), $chunks > 0 ); ?>
 		<p>
-			<?php esc_html_e( 'Index → Index new and changed content. Your posts and pages are split into passages and read once. Keep the tab open while it runs; if you close it the progress is saved and the button carries on where it stopped.', 'dotance-chat' ); ?>
+			<?php esc_html_e( 'Open the Index screen and press "Index new and changed content". Your posts and pages are split into passages and read once. Keep the tab open while it runs; if you close it the progress is saved and the button carries on where it stopped.', 'dotance-chat' ); ?>
 		</p>
 		<p>
 			<?php esc_html_e( 'From then on it keeps itself up to date: edit a page and only that page is read again.', 'dotance-chat' ); ?>
@@ -81,7 +81,7 @@ function dotance_chat_step_head( int $number, string $title, bool $done ): void 
 			<?php esc_html_e( 'The Index screen has a "Try a question" box. Ask it something a visitor would ask. You will see the answer and the pages it came from, exactly as a visitor would — and nothing is public yet.', 'dotance-chat' ); ?>
 		</p>
 		<p>
-			<?php esc_html_e( 'Happy with it? Settings → Widget → "Show the chat widget to visitors". That is the switch that puts the chat on your site.', 'dotance-chat' ); ?>
+			<?php esc_html_e( 'Happy with it? Go back to Settings, find the Widget section, and tick "Show the chat widget to visitors". That is the switch that puts the chat on your site.', 'dotance-chat' ); ?>
 		</p>
 	</div>
 

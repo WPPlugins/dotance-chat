@@ -217,7 +217,9 @@
 				var parts = [];
 
 				Object.keys( data ).forEach( function ( role ) {
-					parts.push( role + ': ' + ( data[ role ].ok ? '✓ ' : '✗ ' ) + data[ role ].message );
+					// The provider's own message already says what happened; a failure
+					// is named in words rather than marked with a symbol.
+					parts.push( role + ': ' + ( data[ role ].ok ? '' : 'failed. ' ) + data[ role ].message );
 				} );
 
 				out.textContent = parts.join( '  |  ' );

@@ -4,7 +4,7 @@ Tags: ai chatbot, ai assistant, lead capture, ai chat, knowledge base
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,10 +43,10 @@ Everything listed under "What it does" above is in this free plugin, with no lim
 
 == Installation ==
 
-1. Install and activate Dotance Chat from Plugins → Add New.
-2. Open **Dotance Chat → Setup guide**. It walks through the four steps below and links to each screen as you go.
-3. Go to **Dotance Chat → Settings** and paste an API key. A free Google Gemini key from Google AI Studio covers both indexing and answering.
-4. Go to **Dotance Chat → Index** and build the index.
+1. Install and activate Dotance Chat from the Plugins screen, under Add New.
+2. Open the **Setup guide** under Dotance Chat in your admin menu. It walks through the four steps below and links to each screen as you go.
+3. Open **Settings** under Dotance Chat and paste an API key. A free Google Gemini key from Google AI Studio covers both indexing and answering.
+4. Open **Index** under Dotance Chat and build the index.
 5. Ask a question in the "Try a question" box to see what visitors will get.
 6. Back in **Settings**, tick "Show the chat widget to visitors".
 
@@ -78,7 +78,7 @@ Conversations and leads are stored in your own database. You can switch the conv
 
 == External services ==
 
-Dotance Chat connects to the AI provider you select in **Dotance Chat → Settings**, using the API key you enter there. It connects to one provider for answering and one for indexing (they can be the same). Nothing is sent until you have entered a key.
+Dotance Chat connects to the AI provider you select on its **Settings** screen, using the API key you enter there. It connects to one provider for answering and one for indexing (they can be the same). Nothing is sent until you have entered a key.
 
 What is sent, and when:
 
@@ -108,6 +108,9 @@ The lead form's name, email and phone fields, and visitors' IP addresses, are ne
 6. Settings.
 
 == Changelog ==
+
+= 3.3.1 =
+* The setup steps read as plain sentences now, in the readme and on the Setup guide screen: menu paths are written out instead of drawn with arrows, and the key test says what happened in words rather than with a tick or a cross.
 
 = 3.3.0 =
 * The plugin is now called Dotance Chat. Nothing about how it works has changed: existing installs keep their index, conversations, leads, pinned answers and settings, and everything is carried over on update.
@@ -141,6 +144,9 @@ The lead form's name, email and phone fields, and visitors' IP addresses, are ne
 * Uninstalling now also removes the pinned answers table.
 
 == Upgrade Notice ==
+
+= 3.3.1 =
+Wording only: the setup steps and the key test are written in plain sentences.
 
 = 3.3.0 =
 The plugin has been renamed to Dotance Chat. Your index, conversations, leads and settings are carried over automatically.

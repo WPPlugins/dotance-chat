@@ -86,7 +86,7 @@ class Dotance_Chat_Admin {
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_page' ),
-			'dashicons-format-chat',
+			'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGcgZmlsbD0iYmxhY2siPjxwYXRoIGZpbGwtb3BhY2l0eT0iLjU1IiBkPSJNNS41IDIuMmg2QTMgMyAwIDAgMSAxNC41IDUuMnYyLjZhMyAzIDAgMCAxLTMgM0g4bC0zLjQgMi4yLjktMi40QTMgMyAwIDAgMSAyLjUgNy44VjUuMmEzIDMgMCAwIDEgMy0zWiIvPjxwYXRoIGQ9Ik05LjUgOC42aDVhMyAzIDAgMCAxIDMgM3YyLjRhMyAzIDAgMCAxLTMgM2gtLjhsMS4yIDIuMy0zLjQtMi4zaC0yYTMgMyAwIDAgMS0zLTN2LTIuNGEzIDMgMCAwIDEgMy0zWiIvPjwvZz48L3N2Zz4=',
 			58
 		);
 

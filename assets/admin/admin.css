@@ -491,3 +491,10 @@
 	font-size: 13px;
 	font-weight: 600;
 }
+
+/* Animated brand mark beside the page title. */
+.dotance-chat-wrap > h1:first-child {
+	min-height: 32px;
+	padding-left: 40px;
+	background: url(logo-animated.svg) no-repeat left center / 32px 32px;
+}

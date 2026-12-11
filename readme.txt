@@ -2,9 +2,9 @@
 Contributors: dotance
 Tags: ai chatbot, ai assistant, lead capture, ai chat, knowledge base
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,9 @@ The lead form's name, email and phone fields, and visitors' IP addresses, are ne
 6. Settings.
 
 == Changelog ==
+
+= 3.3.2 =
+* New animated Dotance Chat icon beside the admin page titles, and a new menu icon.
 
 = 3.3.1 =
 * The setup steps read as plain sentences now, in the readme and on the Setup guide screen: menu paths are written out instead of drawn with arrows, and the key test says what happened in words rather than with a tick or a cross.

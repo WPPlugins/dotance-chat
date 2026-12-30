@@ -132,6 +132,9 @@ $dotance_chat_periods = array(
 							<a href="<?php echo esc_url( admin_url( 'edit.php?s=' . rawurlencode( (string) $dotance_chat_group['question'] ) ) ); ?>">
 								<?php esc_html_e( 'Search content', 'dotance-chat' ); ?>
 							</a>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Dotance_Chat_Admin::INDEX_SLUG . '&ask=' . rawurlencode( (string) $dotance_chat_group['question'] ) . '#dotance-chat-try' ) ); ?>">
+								<?php esc_html_e( 'Test again', 'dotance-chat' ); ?>
+							</a>
 						</span>
 					</td>
 					<td><?php echo esc_html( number_format_i18n( (int) $dotance_chat_group['count'] ) ); ?>&times;</td>
@@ -139,8 +142,8 @@ $dotance_chat_periods = array(
 					<td>
 						<?php
 						echo 'no_match' === $dotance_chat_group['reason']
-							? esc_html__( 'Nothing in the index came close', 'dotance-chat' )
-							: esc_html__( 'Content matched but did not answer it', 'dotance-chat' );
+							? esc_html__( 'No matching page', 'dotance-chat' )
+							: esc_html__( 'Page found, answer missing', 'dotance-chat' );
 						?>
 					</td>
 					<td>
@@ -162,7 +165,7 @@ $dotance_chat_periods = array(
 			<?php
 			printf(
 				/* translators: %s: score floor. */
-				esc_html__( 'A question counts as unanswered when nothing scored above %s, or when the assistant said it could not answer. "Content matched but did not answer it" usually means the page exists but is too thin.', 'dotance-chat' ),
+				esc_html__( 'A question counts as unanswered when nothing scored above %s, or when the assistant said it could not answer. "Page found, answer missing" means the page exists but does not say this. A question leaves the list once it is answered the next time a visitor asks it.', 'dotance-chat' ),
 				esc_html( number_format_i18n( $floor, 2 ) )
 			);
 			?>

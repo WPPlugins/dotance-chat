@@ -54,12 +54,6 @@ class Dotance_Chat_Intent {
 	 * @return bool
 	 */
 	public static function looks_like_lead( string $text ): bool {
-		$text = strtolower( trim( $text ) );
-
-		if ( '' === $text ) {
-			return false;
-		}
-
 		/**
 		 * Filter the buying-intent keywords.
 		 *
@@ -97,6 +91,43 @@ class Dotance_Chat_Intent {
 				'how much',
 			)
 		);
+
+		return self::has_word( $text, $keywords );
+	}
+
+	/**
+	 * Whether the question is about what something costs.
+	 *
+	 * @param string $text Visitor's words.
+	 * @return bool
+	 */
+	public static function asks_price( string $text ): bool {
+		return self::has_word( $text, array( 'price', 'prices', 'pricing', 'cost', 'costs', 'quote', 'quotation', 'estimate', 'fee', 'fees', 'how much' ) );
+	}
+
+	/**
+	 * Whether the visitor is asking for a human being.
+	 *
+	 * @param string $text Visitor's words.
+	 * @return bool
+	 */
+	public static function asks_person( string $text ): bool {
+		return self::has_word( $text, array( 'human', 'real person', 'talk to a person', 'speak to a person', 'talk to someone', 'speak to someone', 'live agent' ) );
+	}
+
+	/**
+	 * Whether any of these words or phrases appears, as whole words.
+	 *
+	 * @param string   $text     Visitor's words.
+	 * @param string[] $keywords Words or phrases.
+	 * @return bool
+	 */
+	public static function has_word( string $text, array $keywords ): bool {
+		$text = strtolower( trim( $text ) );
+
+		if ( '' === $text ) {
+			return false;
+		}
 
 		foreach ( $keywords as $keyword ) {
 			$keyword = strtolower( trim( (string) $keyword ) );

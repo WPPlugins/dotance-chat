@@ -14,13 +14,17 @@
 	var t = cfg.i18n || {};
 	var STORE = 'dotance-chat-session';
 
+	// Which button goes under an answer. The server names the situation.
+	var CONTACT = { quote: 'ctaQuote', person: 'ctaPerson', question: 'ctaQuestion', reply: 'ctaReply' };
+
 	var state = {
 		open: false,
 		busy: false,
 		session: '',
 		nonce: '',
 		turns: 0,
-		leadOffered: false,
+		sending: false,
+		dismissed: false,
 		leadDone: false,
 		transcript: []
 	};
@@ -39,6 +43,7 @@
 			state.nonce = saved.nonce || '';
 			state.turns = saved.turns || 0;
 			state.leadDone = !! saved.leadDone;
+			state.dismissed = !! saved.dismissed;
 			state.transcript = Array.isArray( saved.transcript ) ? saved.transcript : [];
 		} catch ( e ) {
 			// A private window with storage blocked: carry on without memory.
@@ -52,6 +57,7 @@
 				nonce: state.nonce,
 				turns: state.turns,
 				leadDone: state.leadDone,
+				dismissed: state.dismissed,
 				transcript: state.transcript.slice( -20 )
 			} ) );
 		} catch ( e ) {
@@ -88,7 +94,9 @@
 		}
 
 		return call( '/chat/session' ).then( function ( data ) {
-			state.session = data.session_id;
+			// Only the nonce expires. Keeping the session keeps the conversation,
+			// and a contact form filled in slowly is not mistaken for a bot.
+			state.session = state.session || data.session_id;
 			state.nonce = data.nonce;
 			save();
 		} );
@@ -101,7 +109,6 @@
 				throw error;
 			}
 
-			state.session = '';
 			state.nonce = '';
 
 			return session().then( send );
@@ -126,17 +133,13 @@
 		return node;
 	}
 
-	function bubble( role, text, sources ) {
-		var row = make( 'div', 'ask-msg ask-msg--' + role );
-
-		row.appendChild( make( 'p', 'ask-bubble', text ) );
-
-		if ( sources && sources.length ) {
+	function links( row, label, items ) {
+		if ( items && items.length ) {
 			var list = make( 'div', 'ask-sources' );
 
-			list.appendChild( make( 'span', 'ask-sources-label', t.sources ) );
+			list.appendChild( make( 'span', 'ask-sources-label', label ) );
 
-			sources.forEach( function ( source ) {
+			items.forEach( function ( source ) {
 				var link = make( 'a', 'ask-chip' );
 				link.href = source.url;
 				link.target = '_blank';
@@ -148,22 +151,54 @@
 
 			row.appendChild( list );
 		}
+	}
+
+	// `data` is a chat response, or a transcript entry with the same fields.
+	function bubble( role, text, data ) {
+		var row = make( 'div', 'ask-msg ask-msg--new ask-msg--' + role );
+
+		// Once only: coming back from the contact form must not replay them all.
+		row.addEventListener( 'animationend', function () {
+			row.classList.remove( 'ask-msg--new' );
+		} );
+
+		data = data || {};
+		row.appendChild( make( 'p', 'ask-bubble', text ) );
+		links( row, t.sources, data.sources );
+		links( row, t.related, data.related );
 
 		ui.log.appendChild( row );
-		ui.log.scrollTop = ui.log.scrollHeight;
+		reveal( row );
 
 		return row;
 	}
 
-	function remember( role, text, sources ) {
-		state.transcript.push( { role: role, text: text, sources: sources || [] } );
+	// Scroll to the end, but never so far that the start of the message is lost:
+	// a price above the fold is a price nobody reads.
+	function reveal( row ) {
+		ui.log.scrollTop = Math.min( ui.log.scrollHeight, Math.max( 0, row.offsetTop - 10 ) );
+	}
+
+	function remember( role, text, data ) {
+		data = data || {};
+		state.transcript.push( {
+			role: role,
+			text: text,
+			sources: data.sources || [],
+			related: data.related || [],
+			contact: data.contact || ''
+		} );
 		save();
 	}
 
 	function restore() {
 		if ( state.transcript.length ) {
-			state.transcript.forEach( function ( item ) {
-				bubble( item.role, item.text, item.sources );
+			state.transcript.forEach( function ( item, index ) {
+				var row = bubble( item.role, item.text, item );
+
+				if ( index === state.transcript.length - 1 ) {
+					offerContact( row, item.contact );
+				}
 			} );
 
 			return;
@@ -186,6 +221,7 @@
 		state.busy = true;
 		ui.send.disabled = true;
 
+		clearOffer();
 		bubble( 'user', question );
 		remember( 'user', question );
 
@@ -204,15 +240,12 @@
 			} );
 		} ).then( function ( data ) {
 			pending.remove();
-			bubble( 'bot', data.answer, data.sources );
-			remember( 'bot', data.answer, data.sources );
+
+			var row = bubble( 'bot', data.answer, data );
 
 			state.turns += 1;
-			save();
-
-			if ( cfg.leads && ! state.leadDone && ! state.leadOffered && isLeadIntent( data.intent ) ) {
-				offerLead();
-			}
+			remember( 'bot', data.answer, data );
+			offerContact( row, data.contact );
 		} ).catch( function ( error ) {
 			pending.remove();
 			bubble( 'bot', error.message || t.error );
@@ -223,30 +256,87 @@
 		} );
 	}
 
-	function isLeadIntent( intent ) {
-		return 'lead' === intent || 'handoff' === intent;
-	}
-
 	/* ---------------------------------------------------------------
-	 * Lead form
+	 * Contact
 	 * ------------------------------------------------------------ */
 
-	function offerLead() {
-		state.leadOffered = true;
+	function clearOffer() {
+		if ( ui.offer ) {
+			ui.offer.remove();
+			ui.offer = null;
+		}
+	}
+
+	// A button under the answer, never a form on top of it. "No thanks" holds for
+	// the whole session; only a visitor who then asks for a person sees it again.
+	function offerContact( row, kind ) {
+		if ( ! cfg.leads || state.leadDone || ! CONTACT[ kind ] || ( state.dismissed && 'person' !== kind ) ) {
+			return;
+		}
+
+		clearOffer();
+
+		var label = t[ CONTACT[ kind ] ];
+		var go = make( 'button', 'ask-button', label );
+		var no = make( 'button', 'ask-link', t.dismiss );
+
+		ui.offer = make( 'div', 'ask-offer' );
+		go.type = 'button';
+		no.type = 'button';
+		go.addEventListener( 'click', function () {
+			openContact( label );
+		} );
+		no.addEventListener( 'click', function () {
+			state.dismissed = true;
+			save();
+			clearOffer();
+			ui.input.focus();
+		} );
+		ui.offer.appendChild( go );
+		ui.offer.appendChild( no );
+		row.appendChild( ui.offer );
+		reveal( row );
+	}
+
+	function openContact( label ) {
+		ui.scroll = ui.log.scrollTop;
+		ui.leadTitle.textContent = label;
+		ui.log.hidden = true;
+		ui.form.hidden = true;
 		ui.lead.hidden = false;
-		ui.log.scrollTop = ui.log.scrollHeight;
+		ui.leadTitle.focus();
+	}
+
+	// Back to the same message. Whatever was typed stays in the fields.
+	function closeContact( focus ) {
+		ui.lead.hidden = true;
+		ui.log.hidden = false;
+		ui.form.hidden = false;
+		ui.log.scrollTop = ui.scroll || 0;
+
+		if ( focus ) {
+			( ui.offer ? ui.offer.firstChild : ui.input ).focus( { preventScroll: true } );
+		}
+	}
+
+	function sending( on ) {
+		state.sending = on;
+		ui.leadSubmit.disabled = on;
+		ui.leadSubmit.textContent = on ? t.sending : t.submit;
+		ui.lead.setAttribute( 'aria-busy', on ? 'true' : 'false' );
 	}
 
 	function submitLead( event ) {
 		event.preventDefault();
 
-		if ( state.busy ) {
+		if ( state.sending ) {
 			return;
 		}
 
-		state.busy = true;
-		ui.leadSubmit.disabled = true;
+		sending( true );
 		ui.leadError.textContent = '';
+		ui.leadName.removeAttribute( 'aria-invalid' );
+		ui.leadEmail.removeAttribute( 'aria-invalid' );
 
 		withSession( function () {
 			return call( '/lead', {
@@ -261,16 +351,28 @@
 			} );
 		} ).then( function ( data ) {
 			state.leadDone = true;
-			save();
+			clearOffer();
+			closeContact();
 
-			ui.lead.hidden = true;
-			bubble( 'bot', data.message || t.leadThanks );
+			var row = bubble( 'bot', data.message || t.leadThanks );
+
+			row.classList.add( 'ask-msg--done' );
+			row.tabIndex = -1;
 			remember( 'bot', data.message || t.leadThanks );
+			// The message, not the composer: on a phone that would raise the
+			// keyboard over the confirmation.
+			row.focus();
 		} ).catch( function ( error ) {
-			ui.leadError.textContent = error.message || t.error;
+			var wrong = { dotance_chat_lead_name: ui.leadName, dotance_chat_lead_email: ui.leadEmail }[ error.code ];
+
+			ui.leadError.textContent = ( error.code && error.message ) || t.error;
+
+			if ( wrong ) {
+				wrong.setAttribute( 'aria-invalid', 'true' );
+				wrong.focus();
+			}
 		} ).then( function () {
-			state.busy = false;
-			ui.leadSubmit.disabled = false;
+			sending( false );
 		} );
 	}
 
@@ -290,7 +392,7 @@
 		} );
 
 		window.setTimeout( function () {
-			ui.input.focus();
+			( ui.lead.hidden ? ui.input : ui.leadTitle ).focus();
 		}, 50 );
 	}
 
@@ -303,11 +405,37 @@
 		ui.launcher.focus();
 	}
 
+	// For a cookie banner, or anything else that needs the corner for a moment.
+	// Nothing is closed or lost: it is only out of sight until resumed.
+	function pause( on ) {
+		ui.root.hidden = on;
+	}
+
+	// iOS and Android lay the keyboard over the page instead of shrinking it, so
+	// the panel has to be told how much of the bottom is covered. Pinch zoom also
+	// shrinks the visual viewport and must not count.
+	function watchKeyboard() {
+		var view = window.visualViewport;
+
+		if ( ! view ) {
+			return;
+		}
+
+		function fit() {
+			var covered = 1 === view.scale ? Math.max( 0, window.innerHeight - view.height - view.offsetTop ) : 0;
+
+			ui.root.style.setProperty( '--ask-keyboard', ( covered > 80 ? Math.round( covered ) : 0 ) + 'px' );
+		}
+
+		view.addEventListener( 'resize', fit );
+		view.addEventListener( 'scroll', fit );
+	}
+
 	/* ---------------------------------------------------------------
 	 * Build
 	 * ------------------------------------------------------------ */
 
-	function field( form, type, label, required ) {
+	function field( form, type, label, required, autocomplete ) {
 		var wrap = make( 'label', 'ask-field' );
 		var input = document.createElement( 'textarea' === type ? 'textarea' : 'input' );
 
@@ -317,6 +445,10 @@
 			input.type = type;
 		} else {
 			input.rows = 2;
+		}
+
+		if ( autocomplete ) {
+			input.autocomplete = autocomplete;
 		}
 
 		if ( required ) {
@@ -361,6 +493,10 @@
 			}
 		} );
 
+		// Clear of a sticky bar or a back-to-top button; both default to 0.
+		ui.root.style.setProperty( '--ask-offset-bottom', ( parseInt( cfg.offsetBottom, 10 ) || 0 ) + 'px' );
+		ui.root.style.setProperty( '--ask-offset-side', ( parseInt( cfg.offsetSide, 10 ) || 0 ) + 'px' );
+
 		// Launcher.
 		ui.launcher = make( 'button', 'ask-launcher' );
 		ui.launcher.type = 'button';
@@ -373,10 +509,20 @@
 		ui.panel.hidden = true;
 		ui.panel.setAttribute( 'role', 'dialog' );
 		ui.panel.setAttribute( 'aria-label', t.title );
+		// The corner is physical, so the root stays left to right; the text is not.
+		ui.panel.dir = window.getComputedStyle( host ).direction;
 
 		var header = make( 'div', 'ask-header' );
 		header.appendChild( make( 'span', 'ask-dot' ) );
-		header.appendChild( make( 'h2', 'ask-title', t.title ) );
+
+		var heading = make( 'div', 'ask-heading' );
+		heading.appendChild( make( 'h2', 'ask-title', t.title ) );
+
+		if ( t.disclosure ) {
+			heading.appendChild( make( 'p', 'ask-disclosure', t.disclosure ) );
+		}
+
+		header.appendChild( heading );
 
 		var closeButton = make( 'button', 'ask-close' );
 		closeButton.type = 'button';
@@ -390,16 +536,30 @@
 		ui.log.setAttribute( 'aria-live', 'polite' );
 		ui.panel.appendChild( ui.log );
 
-		// Lead form.
+		// Contact view: takes the place of the conversation, never sits on it.
 		ui.lead = make( 'form', 'ask-lead' );
 		ui.lead.hidden = true;
-		ui.lead.appendChild( make( 'p', 'ask-lead-intro', t.leadIntro ) );
-		ui.leadName = field( ui.lead, 'text', t.name, true );
-		ui.leadEmail = field( ui.lead, 'email', t.email, true );
-		ui.leadPhone = field( ui.lead, 'tel', t.phone, false );
-		ui.leadMessage = field( ui.lead, 'textarea', t.message, false );
 
-		// Honeypot: off-screen, never announced, never focusable.
+		var back = make( 'button', 'ask-back' );
+		back.type = 'button';
+		back.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z"/></svg>';
+		back.appendChild( make( 'span', null, t.back ) );
+		ui.lead.appendChild( back );
+
+		ui.leadTitle = make( 'h3', 'ask-lead-title' );
+		ui.leadTitle.tabIndex = -1;
+		ui.lead.appendChild( ui.leadTitle );
+		ui.lead.appendChild( make( 'p', 'ask-lead-intro', t.leadIntro ) );
+		ui.leadEmail = field( ui.lead, 'email', t.email, true, 'email' );
+		ui.leadName = field( ui.lead, 'text', t.name, true, 'name' );
+
+		var more = make( 'details', 'ask-more' );
+		more.appendChild( make( 'summary', null, t.more ) );
+		ui.leadPhone = field( more, 'tel', t.phone, false, 'tel' );
+		ui.leadMessage = field( more, 'textarea', t.message, false );
+		ui.lead.appendChild( more );
+
+		// Honeypot: not visible, never announced, never focusable.
 		var trap = make( 'div', 'ask-trap' );
 		trap.setAttribute( 'aria-hidden', 'true' );
 		ui.leadTrap = document.createElement( 'input' );
@@ -418,14 +578,26 @@
 		ui.leadSubmit.type = 'submit';
 		leadActions.appendChild( ui.leadSubmit );
 
-		var dismiss = make( 'button', 'ask-link', t.dismiss );
-		dismiss.type = 'button';
-		leadActions.appendChild( dismiss );
 		ui.lead.appendChild( leadActions );
+
+		var use = make( 'p', 'ask-lead-use', t.leadUse );
+
+		if ( cfg.privacy ) {
+			var policy = make( 'a', null, t.privacy );
+
+			policy.href = cfg.privacy;
+			policy.target = '_blank';
+			policy.rel = 'noopener';
+			use.appendChild( document.createTextNode( ' ' ) );
+			use.appendChild( policy );
+		}
+
+		ui.lead.appendChild( use );
 		ui.panel.appendChild( ui.lead );
 
 		// Composer.
 		var form = make( 'form', 'ask-form' );
+		ui.form = form;
 		ui.input = document.createElement( 'input' );
 		ui.input.type = 'text';
 		ui.input.className = 'ask-input';
@@ -475,8 +647,8 @@
 
 		closeButton.addEventListener( 'click', close );
 
-		dismiss.addEventListener( 'click', function () {
-			ui.lead.hidden = true;
+		back.addEventListener( 'click', function () {
+			closeContact( true );
 		} );
 
 		function sendFromInput() {
@@ -509,10 +681,31 @@
 		ui.lead.addEventListener( 'submit', submitLead );
 
 		ui.root.addEventListener( 'keydown', function ( event ) {
-			if ( 'Escape' === event.key && state.open ) {
+			if ( 'Escape' !== event.key || ! state.open ) {
+				return;
+			}
+
+			// One step at a time: out of the form first, then out of the chat.
+			if ( ui.lead.hidden ) {
 				close();
+			} else {
+				closeContact( true );
 			}
 		} );
+
+		window.addEventListener( 'dotance-chat:pause', function () {
+			pause( true );
+		} );
+		window.addEventListener( 'dotance-chat:resume', function () {
+			pause( false );
+		} );
+
+		// Set before this script ran, when nobody was listening for the event yet.
+		if ( window.dotanceChatPaused ) {
+			pause( true );
+		}
+
+		watchKeyboard();
 
 		return true;
 	}

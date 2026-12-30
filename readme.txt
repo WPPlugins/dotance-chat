@@ -4,7 +4,7 @@ Tags: ai chatbot, ai assistant, lead capture, ai chat, knowledge base
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 3.3.2
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,14 +14,14 @@ An AI chatbot that answers visitors only from your own pages, links the sources 
 
 Most AI chatbots put a general-purpose model behind a chat box. Ask one about your prices and it will happily make a number up, because it has never read your pricing page.
 
-Dotance Chat reads the pages you have already published and answers visitors from those pages alone. Every answer lists the pages it came from, so a visitor — and you — can check it. If nothing on your site answers the question, Dotance Chat says so instead of guessing.
+Dotance Chat reads the pages you have already published and answers visitors from those pages alone. When the AI names the page it used, that page is linked under the answer, so a visitor — and you — can check it. An answer about a price or a policy with no page behind it is not shown at all. If nothing on your site answers the question, Dotance Chat says so instead of guessing.
 
 = What it does =
 
 * **Answers from your own content.** Posts, pages and any other public post type you choose are split into passages and indexed once. A question is matched against those passages, and only the ones that actually match are given to the AI.
-* **Shows its sources.** Each answer carries links to the pages it was built from.
+* **Shows its sources.** The page an answer came from is linked under it. A page that is only close to the subject is labelled as related, never as the source.
 * **Pinned answers.** Prices, refund terms, opening hours — pin the exact wording and Dotance Chat gives it back verbatim, before any AI is asked. Instant, and free to serve.
-* **Lead capture.** When a conversation turns into buying intent, Dotance Chat asks for a name and email inside the chat and emails the lead to you.
+* **Lead capture.** When a visitor asks about buying, wants a person or gets no answer, a button under the answer opens a short contact form inside the chat. The lead is saved on your site and emailed to you.
 * **The Questions report.** Every question your content could not answer, grouped and counted. It is a list of the pages your visitors wish you had written.
 * **The conversation log.** Every question and answer, searchable, with one visitor's whole conversation on one screen. Records can delete themselves after a number of days you choose.
 * **Privacy tools.** Dotance Chat answers WordPress's own personal-data export and erasure requests, and suggests wording for your privacy policy.
@@ -56,6 +56,14 @@ Everything listed under "What it does" above is in this free plugin, with no lim
 
 Dotance Chat only gives the AI the passages from your own site that match the question, with an instruction to answer from them or say it does not know. When nothing on your site matches closely enough, no answer is generated at all and the visitor gets your fallback message. For answers that must never vary, use Pinned answers.
 
+= Why was a page skipped when I built the index? =
+
+Usually because it is too short. A page needs at least 50 words of its own text. The Index screen names every skipped page with the reason and its word count. For a short fact such as a price or opening hours, pin the answer instead.
+
+= The chat covers my cookie banner. What can I do? =
+
+Settings has a "Keep clear of" option that moves the chat button away from the corner. A banner can also hide the chat until the visitor has answered it. The Setup guide has the two lines of code.
+
 = What does it cost to run? =
 
 The plugin is free. Answers cost whatever your AI provider charges your own account. Google Gemini's free tier covers a small site. Indexing is a one-off cost per page, repeated only when that page changes.
@@ -85,6 +93,7 @@ What is sent, and when:
 * **When you build or update the index:** the text of each published page or post that is indexed, in passages, to the indexing provider.
 * **When you save a pinned answer:** the pinned question, to the indexing provider, so similar questions can match it.
 * **When a visitor asks a question:** the question goes to the indexing provider to find matching passages. If any match, the question, those passages and the earlier messages from that visitor's current conversation go to the answering provider. A question that matches a pinned answer word for word is answered without contacting any provider.
+* **When you use "Try a question" on the Index screen:** the same as for a visitor's question.
 * **When you press "Test keys" or save a new key:** a request that lists the provider's models, to check the key works. No content is sent.
 
 The lead form's name, email and phone fields, and visitors' IP addresses, are never sent to an AI provider. Anything a visitor types into a question is sent as part of that question.
@@ -108,6 +117,17 @@ The lead form's name, email and phone fields, and visitors' IP addresses, are ne
 6. Settings.
 
 == Changelog ==
+
+= 3.4.0 =
+* The contact form no longer opens over the answer. A button appears under it, and the form has its own view with a way back. What was typed is kept, and "No thanks" is remembered for the visit.
+* Better on phones: the chat uses the whole screen, stays above the keyboard, and works in landscape and right-to-left languages.
+* Only a page the AI really used is shown as the source. Before, every page it was given could be listed.
+* A price or policy answer with no page behind it is replaced by your fallback message, and stays in the Questions report.
+* Building the index now names each skipped page and why, and says so when nothing is searchable.
+* "Try a question" shows the passages behind an answer. Your own tests are no longer recorded.
+* Settings and Status show separately whether finding pages and writing answers are ready.
+* New settings: space around the chat button, and a privacy policy link for the contact form.
+* A cookie banner can hide the chat until the visitor has answered it.
 
 = 3.3.2 =
 * New animated Dotance Chat icon beside the admin page titles, and a new menu icon.
@@ -147,6 +167,9 @@ The lead form's name, email and phone fields, and visitors' IP addresses, are ne
 * Uninstalling now also removes the pinned answers table.
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+The contact form no longer covers the answer, sources are only shown when really used, and the index says which pages were skipped and why.
 
 = 3.3.1 =
 Wording only: the setup steps and the key test are written in plain sentences.

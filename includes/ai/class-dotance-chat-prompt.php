@@ -31,7 +31,7 @@ class Dotance_Chat_Prompt {
 			'- If the CONTEXT does not answer the question, say so plainly and set intent to "unanswered".',
 			'- Reply in the same language the visitor wrote in.',
 			'- Be brief: at most about 80 words, plain text, no markdown and no links in the answer text.',
-			'- List the id of every context passage you actually used in source_ids.',
+			'- List the id of every context passage you actually used in source_ids. An answer about a price, a refund or any policy without an id is thrown away.',
 			'- Set intent to "lead" when the visitor asks about buying, pricing, booking, a quote, availability or contact.',
 			'- Set intent to "handoff" when they ask to speak to a person.',
 			'- Otherwise set intent to "info".',

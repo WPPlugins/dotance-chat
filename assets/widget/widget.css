@@ -62,10 +62,16 @@
 }
 
 .ask-root {
+	/* How far from the corner, including anything the owner needs kept clear and
+	   any on-screen keyboard. The script sets the last three. */
+	--ask-gap: 22px;
+	--ask-bottom: calc(var(--ask-gap) + var(--ask-offset-bottom, 0px) + var(--ask-keyboard, 0px) + env(safe-area-inset-bottom, 0px));
+
 	position: fixed;
-	bottom: 22px;
-	right: 22px;
+	bottom: var(--ask-bottom);
+	right: calc(var(--ask-gap) + var(--ask-offset-side, 0px));
 	z-index: 99999;
+	direction: ltr;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
@@ -78,7 +84,7 @@
 
 .ask-root[data-position="bottom-left"] {
 	right: auto;
-	left: 22px;
+	left: calc(var(--ask-gap) + var(--ask-offset-side, 0px));
 	align-items: flex-start;
 }
 
@@ -113,6 +119,9 @@
 .ask-button:focus-visible,
 .ask-link:focus-visible,
 .ask-chip:focus-visible,
+.ask-back:focus-visible,
+.ask-more summary:focus-visible,
+.ask-lead-use a:focus-visible,
 .ask-input:focus-visible,
 .ask-field input:focus-visible,
 .ask-field textarea:focus-visible {
@@ -126,7 +135,8 @@
 	width: var(--ask-width);
 	max-width: calc(100vw - 32px);
 	height: var(--ask-height);
-	max-height: calc(100vh - 120px);
+	max-height: calc(100vh - 98px - var(--ask-bottom));
+	max-height: calc(100dvh - 98px - var(--ask-bottom));
 	background: var(--ask-surface);
 	border: var(--ask-border) solid var(--ask-line);
 	border-radius: var(--ask-radius);
@@ -174,7 +184,19 @@
 	font-size: 14.5px;
 	font-weight: 600;
 	letter-spacing: -0.01em;
+	line-height: 1.35;
+}
+
+.ask-heading {
 	flex: 1;
+	min-width: 0;
+}
+
+.ask-disclosure {
+	margin: 1px 0 0;
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--ask-muted);
 }
 
 .ask-close {
@@ -196,7 +218,9 @@
 /* Messages ---------------------------------------------------------- */
 
 .ask-log {
+	position: relative;
 	flex: 1;
+	min-height: 0;
 	overflow-y: auto;
 	padding: 18px 16px;
 	display: flex;
@@ -211,6 +235,9 @@
 	flex-direction: column;
 	gap: 7px;
 	max-width: 90%;
+}
+
+.ask-msg--new {
 	animation: ask-rise 160ms ease;
 }
 
@@ -229,7 +256,8 @@
 .ask-bubble {
 	margin: 0;
 	padding: 10px 14px;
-	border-radius: 16px 16px 16px 4px;
+	border-radius: 16px;
+	border-end-start-radius: 4px;
 	background: var(--ask-bot-bg);
 	color: var(--ask-bot-ink);
 	white-space: pre-wrap;
@@ -239,7 +267,18 @@
 .ask-msg--user .ask-bubble {
 	background: var(--ask-user-bg);
 	color: var(--ask-user-ink);
-	border-radius: 16px 16px 4px 16px;
+	border-radius: 16px;
+	border-end-end-radius: 4px;
+}
+
+.ask-msg--done .ask-bubble {
+	border: 1px solid var(--ask-accent);
+	background: var(--ask-tint);
+}
+
+.ask-msg--done:focus,
+.ask-lead-title:focus {
+	outline: none;
 }
 
 .ask-msg--pending .ask-bubble {
@@ -283,7 +322,7 @@
 	flex-wrap: wrap;
 	gap: 6px;
 	margin: 0;
-	padding-left: 2px;
+	padding-inline-start: 2px;
 }
 
 .ask-sources-label {
@@ -327,17 +366,82 @@
 	white-space: nowrap;
 }
 
-/* Lead form --------------------------------------------------------- */
+/* Contact ----------------------------------------------------------- */
+
+.ask-offer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	padding-top: 3px;
+}
 
 .ask-lead {
-	border-top: 1px solid var(--ask-line);
-	padding: 14px 16px;
+	flex: 1;
+	min-height: 0;
+	padding: 12px 16px 16px;
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
-	background: var(--ask-tint);
-	max-height: 62%;
+	gap: 11px;
 	overflow-y: auto;
+}
+
+/* Scroll rather than squash when the screen is short. */
+.ask-lead > * {
+	flex: none;
+}
+
+.ask-back {
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-inline-start: -6px;
+	padding: 6px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--ask-muted);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.ask-back:hover {
+	color: var(--ask-ink);
+}
+
+[dir="rtl"] .ask-back svg {
+	transform: scaleX(-1);
+}
+
+.ask-lead-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.ask-more summary {
+	padding: 4px 0;
+	font-size: 13px;
+	color: var(--ask-muted);
+	cursor: pointer;
+}
+
+.ask-more .ask-field {
+	margin-top: 9px;
+}
+
+.ask-lead-use {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--ask-muted);
+}
+
+.ask-lead-use a {
+	color: inherit;
 }
 
 .ask-lead-intro {
@@ -378,12 +482,17 @@
 	outline: none;
 }
 
+/* visibility, not position: that takes it out of the accessibility tree too. */
 .ask-trap {
 	position: absolute;
-	left: -9999px;
+	visibility: hidden;
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
+}
+
+.ask-field [aria-invalid="true"] {
+	border-color: #d1343c;
 }
 
 .ask-error:empty {
@@ -415,6 +524,11 @@
 	cursor: pointer;
 }
 
+.ask-button[disabled] {
+	opacity: 0.6;
+	cursor: default;
+}
+
 .ask-link {
 	border: 0;
 	background: none;
@@ -423,7 +537,7 @@
 	font-size: 13px;
 	text-decoration: underline;
 	cursor: pointer;
-	padding: 0;
+	padding: 6px 0;
 }
 
 /* Composer ---------------------------------------------------------- */
@@ -438,6 +552,7 @@
 
 .ask-input {
 	flex: 1;
+	min-width: 0;
 	border-radius: 999px;
 }
 
@@ -480,37 +595,47 @@
 
 /* Small screens ----------------------------------------------------- */
 
-@media (max-width: 480px) {
+/* A phone, a landscape phone, or a desktop zoomed to 200%. The header has its own
+   close button, so the launcher gives its space to the conversation. */
+@media (max-width: 480px), (max-height: 480px) {
 	.ask-root {
-		bottom: 14px;
-		right: 14px;
-		left: 14px;
-		align-items: stretch;
+		--ask-gap: 14px;
 	}
 
-	.ask-root[data-position="bottom-left"] {
-		left: 14px;
-		right: 14px;
+	.ask-root.is-open .ask-launcher {
+		display: none;
+	}
+
+	.ask-panel {
+		height: calc(100vh - var(--ask-gap) - var(--ask-bottom));
+		height: calc(100dvh - var(--ask-gap) - var(--ask-bottom));
+		max-height: none;
+	}
+
+	/* Anything smaller and iOS zooms the page when the field is tapped. */
+	.ask-input,
+	.ask-field input,
+	.ask-field textarea {
+		font-size: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	.ask-root.is-open {
+		right: var(--ask-gap);
+		left: var(--ask-gap);
+		align-items: stretch;
 	}
 
 	.ask-panel {
 		width: auto;
 		max-width: none;
-		height: calc(100vh - 100px);
-	}
-
-	.ask-launcher {
-		align-self: flex-end;
-	}
-
-	.ask-root[data-position="bottom-left"] .ask-launcher {
-		align-self: flex-start;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.ask-panel,
-	.ask-msg,
+	.ask-msg--new,
 	.ask-launcher,
 	.ask-msg--pending .ask-bubble span {
 		animation: none;

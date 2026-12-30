@@ -4,7 +4,7 @@
  *
  * @package Dotance_Chat
  *
- * @var bool $has_key  Whether the indexing provider has a key.
+ * @var bool $has_key  Whether finding pages and writing answers both have a key.
  * @var int  $chunks   Passages indexed so far.
  * @var bool $live     Whether the widget is shown to visitors.
  * @var bool $has_pro  Whether Dotance Chat Pro is running.
@@ -78,7 +78,7 @@ function dotance_chat_step_head( int $number, string $title, bool $done ): void 
 	<div class="dotance-chat-card">
 		<?php dotance_chat_step_head( 4, __( 'Try it, then switch it on', 'dotance-chat' ), $live ); ?>
 		<p>
-			<?php esc_html_e( 'The Index screen has a "Try a question" box. Ask it something a visitor would ask. You will see the answer and the pages it came from, exactly as a visitor would — and nothing is public yet.', 'dotance-chat' ); ?>
+			<?php esc_html_e( 'The Index screen has a "Try a question" box. Ask it something a visitor would ask. You will see the answer a visitor would get, and the passages behind it. Nothing is public yet, and your tests are not recorded.', 'dotance-chat' ); ?>
 		</p>
 		<p>
 			<?php esc_html_e( 'Happy with it? Go back to Settings, find the Widget section, and tick "Show the chat widget to visitors". That is the switch that puts the chat on your site.', 'dotance-chat' ); ?>
@@ -131,6 +131,16 @@ function dotance_chat_step_head( int $number, string $title, bool $done ): void 
 		<h3><?php esc_html_e( 'The chat is not on my site', 'dotance-chat' ); ?></h3>
 		<p>
 			<?php esc_html_e( 'Three things switch it off: the widget setting itself, an empty index, and a missing key. The Status screen names whichever one it is. If you use a caching plugin, clear the cache after switching it on.', 'dotance-chat' ); ?>
+		</p>
+
+		<h3><?php esc_html_e( 'The chat and my cookie banner overlap', 'dotance-chat' ); ?></h3>
+		<p>
+			<?php esc_html_e( 'Settings has a "Keep clear of" option that lifts the chat button above a bar. To hide the chat completely until the visitor has answered the banner, have the banner call these two lines, the first when it opens and the second when it closes. The visitor\'s cookie choice is never touched.', 'dotance-chat' ); ?>
+		</p>
+		<pre class="dotance-chat-code"><code>window.dispatchEvent( new Event( 'dotance-chat:pause' ) );
+window.dispatchEvent( new Event( 'dotance-chat:resume' ) );</code></pre>
+		<p>
+			<?php esc_html_e( 'If the banner opens before the chat has loaded, set window.dotanceChatPaused = true first.', 'dotance-chat' ); ?>
 		</p>
 
 		<h3><?php esc_html_e( 'An answer is wrong or out of date', 'dotance-chat' ); ?></h3>

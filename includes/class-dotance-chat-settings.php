@@ -98,6 +98,9 @@ class Dotance_Chat_Settings {
 			'widget_color'        => '#2563eb',
 			'widget_position'     => 'bottom-right',
 			'widget_theme'        => 'light',
+			// Extra pixels between the launcher and the corner of the screen.
+			'widget_offset_bottom' => 0,
+			'widget_offset_side'  => 0,
 			// A credit shown to visitors must be the owner's choice, and off until
 			// they make it: WordPress.org guideline 10.
 			'widget_credit'       => false,
@@ -105,6 +108,8 @@ class Dotance_Chat_Settings {
 			// Leads.
 			'leads_enabled'       => true,
 			'lead_email'          => '',
+			// Linked from the contact form. Empty means WordPress's own privacy page.
+			'privacy_url'         => '',
 
 			// Abuse control.
 			'rate_limit_per_hour' => 30,
@@ -206,6 +211,10 @@ class Dotance_Chat_Settings {
 					$clean[ $key ] = is_email( $email ) ? $email : '';
 					continue 2;
 
+				case 'privacy_url':
+					$clean[ $key ] = esc_url_raw( trim( (string) $value ), array( 'http', 'https' ) );
+					continue 2;
+
 				case 'widget_color':
 					$color         = sanitize_hex_color( trim( (string) $value ) );
 					$clean[ $key ] = null === $color || '' === $color ? $defaults[ $key ] : $color;
@@ -296,6 +305,8 @@ class Dotance_Chat_Settings {
 			'log_retention_days'  => array( 0, 3650 ),
 			'monthly_token_budget' => array( 0, 100000000 ),
 			'embed_dimensions'    => array( 0, 3072 ),
+			'widget_offset_bottom' => array( 0, 400 ),
+			'widget_offset_side'  => array( 0, 200 ),
 		);
 	}
 

@@ -77,6 +77,125 @@
 			el( 'dotance-chat-stat-chunks' ).textContent = state.stats.chunks;
 			el( 'dotance-chat-stat-posts' ).textContent = state.stats.posts;
 		}
+
+		report( state );
+	}
+
+	function add( parent, tag, text, className ) {
+		var node = document.createElement( tag );
+
+		if ( text ) {
+			node.textContent = text;
+		}
+
+		if ( className ) {
+			node.className = className;
+		}
+
+		parent.appendChild( node );
+
+		return node;
+	}
+
+	function link( parent, url, text, newTab ) {
+		var node = add( parent, 'a', text );
+
+		node.href = url;
+
+		if ( newTab ) {
+			node.target = '_blank';
+			node.rel = 'noopener';
+		}
+
+		return node;
+	}
+
+	// What the last run did, page by page. The same data draws it on load.
+	function report( state ) {
+		var pages = state.skipped_pages || [];
+		var skipped = state.skipped || 0;
+		var box = el( 'dotance-chat-skips' );
+		var body = box.querySelector( 'tbody' );
+
+		el( 'dotance-chat-summary' ).textContent = state.summary || '';
+		el( 'dotance-chat-nothing' ).hidden = ! state.nothing_searchable;
+		el( 'dotance-chat-nothing-why' ).textContent = state.total ? ( skipped >= state.total ? i18n.whyShort : i18n.whyOther ) : i18n.whyNone;
+
+		box.hidden = 0 === pages.length;
+		box.querySelector( 'summary' ).textContent = i18n.skipped.replace( '%s', skipped );
+		el( 'dotance-chat-skips-more' ).textContent = skipped > pages.length ? i18n.skipMore.replace( '%s', skipped - pages.length ) : '';
+		body.textContent = '';
+
+		pages.forEach( function ( page ) {
+			var row = add( body, 'tr' );
+			var actions;
+
+			add( add( row, 'td' ), 'strong', page.title );
+			add( row, 'td', page.why );
+			actions = add( add( row, 'td' ), 'span', '', 'dotance-chat-actions-row' );
+
+			if ( page.edit_url ) {
+				link( actions, page.edit_url, i18n.edit );
+			}
+
+			link( actions, page.pin_url, i18n.pin );
+		} );
+
+		if ( state.nothing_searchable ) {
+			box.open = true;
+		}
+	}
+
+	// The visitor's answer on one side, the owner's explanation on the other.
+	function explain( out, data ) {
+		var preview = data.preview;
+		var links = data.sources.length ? data.sources : data.related;
+		var left = add( out, 'div' );
+		var right = add( out, 'div' );
+		var why = 'cited';
+
+		add( left, 'h3', i18n.visitor );
+		add( left, 'p', data.answer, 'dotance-chat-preview-answer' );
+		add( left, 'p', data.sources.length ? i18n.source : ( links.length ? i18n.related : i18n.noLinks ), 'dotance-chat-meta' );
+		links.forEach( function ( source ) {
+			link( add( left, 'p' ), source.url, source.title || source.url, true );
+		} );
+
+		if ( data.contact ) {
+			add( left, 'p', i18n.contact, 'dotance-chat-meta' );
+		}
+
+		if ( 'pin' === preview.match ) {
+			why = 'byPin';
+		} else if ( 'none' === preview.match ) {
+			why = 'byNone';
+		} else if ( preview.withheld ) {
+			why = 'withheld';
+		} else if ( preview.declined ) {
+			why = 'declined';
+		} else if ( ! preview.passages.some( function ( passage ) {
+			return passage.cited;
+		} ) ) {
+			why = 'uncited';
+		}
+
+		add( right, 'h3', i18n.why );
+		add( right, 'p', i18n[ why ] );
+
+		preview.passages.forEach( function ( passage ) {
+			var item = add( right, 'div', '', 'dotance-chat-passage' );
+			var head = add( item, 'p' );
+
+			add( head, 'strong', passage.title );
+			head.appendChild( document.createTextNode( ' ' ) );
+			add( head, 'span', passage.cited ? i18n.used : i18n.unused, 'dotance-chat-pill dotance-chat-pill--' + ( passage.cited ? 'ok' : 'idle' ) );
+			add( item, 'p', passage.excerpt, 'dotance-chat-passage-text' );
+			head = add( item, 'p', i18n.match.replace( '%s', passage.score ) + ' ', 'dotance-chat-meta' );
+
+			if ( passage.edit_url ) {
+				link( head, passage.edit_url, i18n.edit, true );
+			}
+		} );
 	}
 
 	function loop() {
@@ -147,6 +266,10 @@
 	}
 
 	document.addEventListener( 'DOMContentLoaded', function () {
+		if ( el( 'dotance-chat-report' ) ) {
+			report( JSON.parse( el( 'dotance-chat-report' ).dataset.status ) );
+		}
+
 		on( 'dotance-chat-start', function () {
 			start( false );
 		} );
@@ -175,35 +298,9 @@
 			out.hidden = false;
 			out.textContent = i18n.asking;
 
-			request( 'GET', '/chat/session' ).then( function ( session ) {
-				return post( '/chat', {
-					question: question,
-					session_id: session.session_id,
-					nonce: session.nonce,
-					page_url: window.location.href
-				} );
-			} ).then( function ( data ) {
+			post( '/chat/preview', { question: question } ).then( function ( data ) {
 				out.textContent = '';
-
-				var answer = document.createElement( 'p' );
-				answer.textContent = data.answer;
-				out.appendChild( answer );
-
-				var meta = document.createElement( 'p' );
-				meta.className = 'dotance-chat-answer-meta';
-				meta.textContent = 'intent: ' + data.intent + ( data.lang ? '  |  lang: ' + data.lang : '' );
-				out.appendChild( meta );
-
-				( data.sources || [] ).forEach( function ( source ) {
-					var line = document.createElement( 'p' );
-					var link = document.createElement( 'a' );
-					link.href = source.url;
-					link.textContent = source.title || source.url;
-					link.target = '_blank';
-					link.rel = 'noopener';
-					line.appendChild( link );
-					out.appendChild( line );
-				} );
+				explain( out, data );
 			} ).catch( function ( error ) {
 				out.textContent = error.message;
 			} );
@@ -214,15 +311,14 @@
 			out.textContent = i18n.testing;
 
 			post( '/provider/test' ).then( function ( data ) {
-				var parts = [];
+				out.textContent = '';
 
 				Object.keys( data ).forEach( function ( role ) {
-					// The provider's own message already says what happened; a failure
-					// is named in words rather than marked with a symbol.
-					parts.push( role + ': ' + ( data[ role ].ok ? '' : 'failed. ' ) + data[ role ].message );
-				} );
+					var message = data[ role ].ok ? data[ role ].message : i18n.testBad.replace( '%s', data[ role ].message );
 
-				out.textContent = parts.join( '  |  ' );
+					// One line per job: a key can be fine for one and useless for the other.
+					add( out, 'span', i18n[ role ] + ': ' + message, 'dotance-chat-test-' + ( data[ role ].ok ? 'ok' : 'bad' ) );
+				} );
 			} ).catch( function ( error ) {
 				out.textContent = error.message;
 			} );

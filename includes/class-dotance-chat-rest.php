@@ -124,6 +124,22 @@ class Dotance_Chat_Rest {
 
 		register_rest_route(
 			self::NAMESPACE,
+			'/chat/preview',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'route_preview' ),
+				'permission_callback' => $admin,
+				'args'                => array(
+					'question' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
 			'/lead',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -344,6 +360,31 @@ class Dotance_Chat_Rest {
 
 		if ( is_wp_error( $answer ) ) {
 			return $answer;
+		}
+
+		return rest_ensure_response( $answer );
+	}
+
+	/**
+	 * POST /chat/preview — the owner's test question, with the evidence shown.
+	 *
+	 * Goes through the same pipeline as a visitor's question and spends the same
+	 * tokens, but is never logged, so it cannot show up as a visitor.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function route_preview( WP_REST_Request $request ) {
+		$answer = Dotance_Chat_Chat::ask( (string) $request->get_param( 'question' ), '', '', true );
+
+		if ( is_wp_error( $answer ) ) {
+			return $answer;
+		}
+
+		foreach ( $answer['preview']['passages'] as $index => $passage ) {
+			$answer['preview']['passages'][ $index ]['edit_url'] = $passage['post_id'] > 0
+				? (string) get_edit_post_link( $passage['post_id'], 'raw' )
+				: '';
 		}
 
 		return rest_ensure_response( $answer );

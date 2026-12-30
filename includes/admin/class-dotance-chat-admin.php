@@ -220,6 +220,35 @@ class Dotance_Chat_Admin {
 					'failed'    => __( 'The request failed.', 'dotance-chat' ),
 					'testing'   => __( 'Testing…', 'dotance-chat' ),
 					'asking'    => __( 'Asking…', 'dotance-chat' ),
+					'embedder'  => __( 'Find pages', 'dotance-chat' ),
+					'chat'      => __( 'Write answers', 'dotance-chat' ),
+					/* translators: %s: the provider's own message. */
+					'testBad'   => __( 'failed. %s', 'dotance-chat' ),
+					/* translators: %s: number of pages. */
+					'skipped'   => __( 'Skipped pages (%s)', 'dotance-chat' ),
+					/* translators: %s: number of pages. */
+					'skipMore'  => __( 'And %s more.', 'dotance-chat' ),
+					'edit'      => __( 'Edit', 'dotance-chat' ),
+					'pin'       => __( 'Pin an answer', 'dotance-chat' ),
+					'whyShort'  => __( 'Every page that was checked was skipped. The list below says why.', 'dotance-chat' ),
+					'whyNone'   => __( 'No published content was found in the content types chosen in Settings.', 'dotance-chat' ),
+					'whyOther'  => __( 'The run did not store anything. Any errors are listed below.', 'dotance-chat' ),
+					'visitor'   => __( 'What a visitor sees', 'dotance-chat' ),
+					'why'       => __( 'Why', 'dotance-chat' ),
+					'source'    => __( 'Shown as the source:', 'dotance-chat' ),
+					'related'   => __( 'Shown as a related page, not as a source:', 'dotance-chat' ),
+					'noLinks'   => __( 'No page is linked.', 'dotance-chat' ),
+					'contact'   => __( 'A contact button is offered under this answer.', 'dotance-chat' ),
+					'byPin'     => __( 'One of your pinned answers matched, so it was given word for word and no AI wrote anything.', 'dotance-chat' ),
+					'byNone'    => __( 'Nothing in the index was close enough, so the AI was not asked. Pin an answer, or write a page about it.', 'dotance-chat' ),
+					'withheld'  => __( 'The AI wrote an answer about a price or a policy but named no page for it, so visitors get your fallback message instead. Pin the exact wording to be sure of it.', 'dotance-chat' ),
+					'declined'  => __( 'These passages were found, but the AI said they do not answer the question. The page exists and is missing this detail.', 'dotance-chat' ),
+					'uncited'   => __( 'The AI answered without naming the passage it used, so no page is claimed as the source.', 'dotance-chat' ),
+					'cited'     => __( 'The AI answered from the passages marked as used. Check that the wording really says so.', 'dotance-chat' ),
+					'used'      => __( 'Used', 'dotance-chat' ),
+					'unused'    => __( 'Sent, not used', 'dotance-chat' ),
+					/* translators: %s: similarity score. */
+					'match'     => __( 'match %s', 'dotance-chat' ),
 					/* translators: 1: posts done, 2: posts total. */
 					'progress'  => __( '%1$d of %2$d posts', 'dotance-chat' ),
 				),
@@ -256,7 +285,8 @@ class Dotance_Chat_Admin {
 	public function render_help_page(): void {
 		$this->guard();
 
-		$has_key = Dotance_Chat_Settings::has_key( (string) Dotance_Chat_Settings::get( 'embed_provider' ) );
+		$jobs    = Dotance_Chat_Provider_Factory::readiness();
+		$has_key = $jobs['embedder']['ready'] && $jobs['chat']['ready'];
 		$chunks  = (int) Dotance_Chat_Vector_Store::stats()['chunks'];
 		$live    = (bool) Dotance_Chat_Settings::get( 'widget_enabled' );
 		$has_pro = (bool) did_action( 'dotance_chat_pro_loaded' );
@@ -273,6 +303,8 @@ class Dotance_Chat_Admin {
 		$this->guard();
 
 		$status = Dotance_Chat_Indexer::status();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only pre-fills a text box; nothing is asked until the button is pressed.
+		$ask    = sanitize_text_field( wp_unslash( $_GET['ask'] ?? '' ) );
 		$ready  = Dotance_Chat_Settings::has_key( (string) Dotance_Chat_Settings::get( 'embed_provider' ) );
 
 		require DOTANCE_CHAT_PATH . 'includes/admin/views/index-page.php';

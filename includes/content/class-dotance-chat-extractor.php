@@ -34,10 +34,29 @@ class Dotance_Chat_Extractor {
 	 *         Null when the post should be skipped.
 	 */
 	public static function extract( $post ): ?array {
+		return self::inspect( $post )['data'];
+	}
+
+	/**
+	 * Extract one post, or say why it cannot be indexed.
+	 *
+	 * The reason and the word count are all a run keeps about a skipped page;
+	 * its text is never handed back.
+	 *
+	 * @param int|WP_Post $post Post ID or object.
+	 * @return array{data:array<string,mixed>|null,reason:string,words:int} Reason is
+	 *         '' when extracted, else missing, not_published, protected, noindex,
+	 *         excluded, empty or too_short.
+	 */
+	public static function inspect( $post ): array {
 		$post = get_post( $post );
 
-		if ( ! $post instanceof WP_Post || ! self::is_indexable( $post ) ) {
-			return null;
+		if ( ! $post instanceof WP_Post ) {
+			return self::skipped( 'missing' );
+		}
+
+		if ( ! self::is_indexable( $post ) ) {
+			return self::skipped( self::why_not( $post ) );
 		}
 
 		$body = self::clean( self::render( $post ) );
@@ -50,8 +69,10 @@ class Dotance_Chat_Extractor {
 		 */
 		$body = (string) apply_filters( 'dotance_chat_extracted_text', $body, $post );
 
-		if ( Dotance_Chat_Chunker::count_words( $body ) < self::MIN_WORDS ) {
-			return null;
+		$words = Dotance_Chat_Chunker::count_words( $body );
+
+		if ( $words < self::MIN_WORDS ) {
+			return self::skipped( 0 === $words ? 'empty' : 'too_short', $words );
 		}
 
 		$title   = html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
@@ -61,13 +82,51 @@ class Dotance_Chat_Extractor {
 		$text  = implode( "\n\n", $parts );
 
 		return array(
-			'post_id'    => (int) $post->ID,
-			'post_type'  => (string) $post->post_type,
-			'title'      => $title,
-			'url'        => (string) get_permalink( $post ),
-			'text'       => $text,
-			'word_count' => Dotance_Chat_Chunker::count_words( $text ),
+			'data'   => array(
+				'post_id'    => (int) $post->ID,
+				'post_type'  => (string) $post->post_type,
+				'title'      => $title,
+				'url'        => (string) get_permalink( $post ),
+				'text'       => $text,
+				'word_count' => Dotance_Chat_Chunker::count_words( $text ),
+			),
+			'reason' => '',
+			'words'  => $words,
 		);
+	}
+
+	/**
+	 * A result with nothing extracted.
+	 *
+	 * @param string $reason Reason code.
+	 * @param int    $words  Words found in the body.
+	 * @return array{data:null,reason:string,words:int}
+	 */
+	private static function skipped( string $reason, int $words = 0 ): array {
+		return array(
+			'data'   => null,
+			'reason' => $reason,
+			'words'  => $words,
+		);
+	}
+
+	/**
+	 * Which rule kept a post out. Only asked once is_indexable() has said no.
+	 *
+	 * @param WP_Post $post Post.
+	 * @return string
+	 */
+	private static function why_not( WP_Post $post ): string {
+		if ( 'publish' !== $post->post_status ) {
+			return 'not_published';
+		}
+
+		if ( '' !== $post->post_password ) {
+			return 'protected';
+		}
+
+		// Left over: the dotance_chat_is_indexable filter said no.
+		return self::is_noindex( (int) $post->ID ) ? 'noindex' : 'excluded';
 	}
 
 	/**

@@ -94,6 +94,10 @@ class Dotance_Chat_Widget {
 			// Empty here; filled through the dotance_chat_widget_config filter.
 			'style'    => array(),
 			'leads'    => (bool) Dotance_Chat_Settings::get( 'leads_enabled' ),
+			// Extra clearance in pixels, on top of the widget's own margin.
+			'offsetBottom' => (int) Dotance_Chat_Settings::get( 'widget_offset_bottom' ),
+			'offsetSide'   => (int) Dotance_Chat_Settings::get( 'widget_offset_side' ),
+			'privacy'  => self::privacy_url(),
 			'i18n'     => array(
 				'title'       => '' !== $title ? $title : __( 'Ask us anything', 'dotance-chat' ),
 				'welcome'     => trim( (string) Dotance_Chat_Settings::get( 'widget_welcome' ) ),
@@ -102,14 +106,25 @@ class Dotance_Chat_Widget {
 				'placeholder' => __( 'Type your question…', 'dotance-chat' ),
 				'send'        => __( 'Send', 'dotance-chat' ),
 				'thinking'    => __( 'Thinking…', 'dotance-chat' ),
-				'sources'     => __( 'Read more', 'dotance-chat' ),
+				'sources'     => __( 'From this site', 'dotance-chat' ),
+				'related'     => __( 'Related page', 'dotance-chat' ),
+				'disclosure'  => __( 'AI assistant. Please avoid sharing sensitive details.', 'dotance-chat' ),
 				'error'       => __( 'Something went wrong. Please try again.', 'dotance-chat' ),
 				'leadIntro'   => __( 'Leave your details and a person will get back to you.', 'dotance-chat' ),
 				'name'        => __( 'Name', 'dotance-chat' ),
 				'email'       => __( 'Email', 'dotance-chat' ),
+				'more'        => __( 'More details (optional)', 'dotance-chat' ),
 				'phone'       => __( 'Phone (optional)', 'dotance-chat' ),
 				'message'     => __( 'Anything else? (optional)', 'dotance-chat' ),
 				'submit'      => __( 'Send details', 'dotance-chat' ),
+				'sending'     => __( 'Sending…', 'dotance-chat' ),
+				'back'        => __( 'Back to chat', 'dotance-chat' ),
+				'leadUse'     => __( 'Your details are saved on this site and emailed to its owner so they can reply.', 'dotance-chat' ),
+				'privacy'     => __( 'Privacy policy', 'dotance-chat' ),
+				'ctaQuote'    => __( 'Request a quote', 'dotance-chat' ),
+				'ctaPerson'   => __( 'Contact the team', 'dotance-chat' ),
+				'ctaQuestion' => __( 'Ask the team by email', 'dotance-chat' ),
+				'ctaReply'    => __( 'Get a reply by email', 'dotance-chat' ),
 				'leadThanks'  => __( 'Thank you — we will be in touch shortly.', 'dotance-chat' ),
 				'dismiss'     => __( 'No thanks', 'dotance-chat' ),
 				// Empty unless the owner switched the credit on, and the widget
@@ -125,6 +140,17 @@ class Dotance_Chat_Widget {
 		 * @param array<string,mixed> $config Widget config.
 		 */
 		return (array) apply_filters( 'dotance_chat_widget_config', $config );
+	}
+
+	/**
+	 * Where the contact form's privacy link goes.
+	 *
+	 * @return string The owner's address, else WordPress's own privacy page, else ''.
+	 */
+	public static function privacy_url(): string {
+		$url = trim( (string) Dotance_Chat_Settings::get( 'privacy_url' ) );
+
+		return esc_url_raw( '' !== $url ? $url : (string) get_privacy_policy_url() );
 	}
 
 	/**

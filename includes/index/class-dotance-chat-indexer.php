@@ -51,6 +51,11 @@ class Dotance_Chat_Indexer {
 	private const MAX_ERRORS = 25;
 
 	/**
+	 * Most skipped pages named in the state option. The counts are never capped.
+	 */
+	public const MAX_SKIPS = 50;
+
+	/**
 	 * Register the incremental hooks.
 	 *
 	 * @return void
@@ -80,6 +85,9 @@ class Dotance_Chat_Indexer {
 			'written'     => 0,
 			'reused'      => 0,
 			'skipped'     => 0,
+			// Post ID, reason and word count only. Never the text.
+			'skips'       => array(),
+			'skip_counts' => array(),
 			'errors'      => array(),
 			'message'     => '',
 			'retry_after' => 0,
@@ -119,7 +127,9 @@ class Dotance_Chat_Indexer {
 	public static function status(): array {
 		$state = self::state();
 
-		unset( $state['queue'] );
+		$skips = (array) $state['skips'];
+
+		unset( $state['queue'], $state['skips'] );
 
 		$state['remaining'] = max( 0, (int) $state['total'] - (int) $state['processed'] );
 		$state['stats']       = Dotance_Chat_Vector_Store::stats();
@@ -128,7 +138,95 @@ class Dotance_Chat_Indexer {
 		$state['batch_ceiling'] = self::batch_ceiling();
 		$state['over_soft_limit'] = $state['stats']['chunks'] > self::SOFT_LIMIT;
 
+		// A finished run is not the same as a usable index.
+		$state['searchable']         = (int) $state['stats']['posts'];
+		$state['nothing_searchable'] = ! $state['running'] && '' !== (string) $state['finished_at'] && 0 === (int) $state['stats']['chunks'];
+		$state['skipped_pages']      = array_map( array( __CLASS__, 'describe_skip' ), $skips );
+		$state['summary']            = '' === (string) $state['started_at'] && '' === (string) $state['finished_at'] ? '' : self::summary( $state );
+
 		return $state;
+	}
+
+	/**
+	 * A skipped page as the admin screen shows it.
+	 *
+	 * The title is looked up now rather than stored, so a renamed or deleted page
+	 * is never shown under its old name.
+	 *
+	 * @param array{0:int,1:string,2:int} $skip Post ID, reason and word count.
+	 * @return array{title:string,why:string,edit_url:string,pin_url:string}
+	 */
+	private static function describe_skip( array $skip ): array {
+		list( $post_id, $reason, $words ) = $skip;
+
+		$title = html_entity_decode( wp_strip_all_tags( get_the_title( $post_id ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		return array(
+			/* translators: %d: post ID. */
+			'title'    => '' !== $title ? $title : sprintf( __( 'Untitled (%d)', 'dotance-chat' ), $post_id ),
+			'why'      => self::skip_label( $reason, $words ),
+			'edit_url' => (string) get_edit_post_link( $post_id, 'raw' ),
+			// The slug is written out because REST requests never load the admin class.
+			'pin_url'  => admin_url( 'admin.php?page=dotance-chat-pins&question=' . rawurlencode( $title ) ),
+		);
+	}
+
+	/**
+	 * A skip reason in words.
+	 *
+	 * @param string $reason Reason code from the extractor.
+	 * @param int    $words  Words found.
+	 * @return string
+	 */
+	private static function skip_label( string $reason, int $words ): string {
+		switch ( $reason ) {
+			case 'too_short':
+				return sprintf(
+					/* translators: 1: words found, 2: words needed. */
+					__( 'Too short: %1$d of the %2$d words needed', 'dotance-chat' ),
+					$words,
+					Dotance_Chat_Extractor::MIN_WORDS
+				);
+			case 'empty':
+				return __( 'No readable text', 'dotance-chat' );
+			case 'not_published':
+				return __( 'Not published', 'dotance-chat' );
+			case 'protected':
+				return __( 'Password protected', 'dotance-chat' );
+			case 'noindex':
+				return __( 'Set to noindex by your SEO plugin', 'dotance-chat' );
+			case 'missing':
+				return __( 'Deleted during the run', 'dotance-chat' );
+			default:
+				return __( 'Excluded by another plugin or your theme', 'dotance-chat' );
+		}
+	}
+
+	/**
+	 * One line that keeps the different counts apart.
+	 *
+	 * Pages and passages are counted separately: a page can hold several
+	 * passages, and "0 new" on an unchanged site is good news, not a failure.
+	 *
+	 * @param array<string,mixed> $state Status being built.
+	 * @return string
+	 */
+	private static function summary( array $state ): string {
+		return implode(
+			' · ',
+			array(
+				/* translators: %s: number of pages. */
+				sprintf( _n( '%s page checked', '%s pages checked', (int) $state['processed'], 'dotance-chat' ), number_format_i18n( (int) $state['processed'] ) ),
+				/* translators: %s: number of pages. */
+				sprintf( __( '%s searchable', 'dotance-chat' ), number_format_i18n( (int) $state['searchable'] ) ),
+				/* translators: %s: number of pages. */
+				sprintf( __( '%s skipped', 'dotance-chat' ), number_format_i18n( (int) $state['skipped'] ) ),
+				/* translators: %s: number of passages. */
+				sprintf( _n( '%s new passage', '%s new passages', (int) $state['written'], 'dotance-chat' ), number_format_i18n( (int) $state['written'] ) ),
+				/* translators: %s: number of passages. */
+				sprintf( __( '%s unchanged', 'dotance-chat' ), number_format_i18n( (int) $state['reused'] ) ),
+			)
+		);
 	}
 
 	/* ---------------------------------------------------------------------
@@ -223,6 +321,13 @@ class Dotance_Chat_Indexer {
 		$state['written'] += $result['written'];
 		$state['reused']  += $result['reused'];
 		$state['skipped'] += $result['skipped'];
+
+		foreach ( $result['skips'] as $skip ) {
+			$state['skip_counts'][ $skip[1] ] = ( $state['skip_counts'][ $skip[1] ] ?? 0 ) + 1;
+		}
+
+		$state['skips'] = array_slice( array_merge( $state['skips'], $result['skips'] ), 0, self::MAX_SKIPS );
+
 		$state['errors']   = array_slice( array_merge( $state['errors'], $result['errors'] ), -self::MAX_ERRORS );
 
 		if ( 'fatal' === $result['status'] ) {
@@ -280,7 +385,9 @@ class Dotance_Chat_Indexer {
 		$state['running']     = false;
 		$state['queue']       = array();
 		$state['finished_at'] = current_time( 'mysql', true );
-		$state['message']     = __( 'Indexing complete.', 'dotance-chat' );
+		$state['message']     = 0 === (int) Dotance_Chat_Vector_Store::stats()['chunks']
+			? __( 'Finished, but nothing is searchable yet.', 'dotance-chat' )
+			: __( 'Indexing complete.', 'dotance-chat' );
 
 		self::save_state( $state );
 
@@ -315,7 +422,7 @@ class Dotance_Chat_Indexer {
 	 *
 	 * @param int[]                      $ids      Post IDs.
 	 * @param Dotance_Chat_Provider_Interface  $embedder Embedding provider.
-	 * @return array{status:string,message:string,written:int,reused:int,skipped:int,errors:string[],unfinished:int[]}
+	 * @return array{status:string,message:string,written:int,reused:int,skipped:int,skips:array<int,array{0:int,1:string,2:int}>,errors:string[],unfinished:int[]}
 	 */
 	public static function index_posts( array $ids, Dotance_Chat_Provider_Interface $embedder ): array {
 		$result = array(
@@ -324,6 +431,7 @@ class Dotance_Chat_Indexer {
 			'written'    => 0,
 			'reused'     => 0,
 			'skipped'    => 0,
+			'skips'      => array(),
 			'errors'     => array(),
 			'unfinished' => array(),
 		);
@@ -334,12 +442,14 @@ class Dotance_Chat_Indexer {
 
 		foreach ( $ids as $post_id ) {
 			$post_id = (int) $post_id;
-			$data    = Dotance_Chat_Extractor::extract( $post_id );
+			$found   = Dotance_Chat_Extractor::inspect( $post_id );
+			$data    = $found['data'];
 
 			if ( null === $data ) {
 				// No longer indexable: drop anything stored for it.
 				Dotance_Chat_Vector_Store::delete_post( $post_id );
 				++$result['skipped'];
+				$result['skips'][] = array( $post_id, $found['reason'], $found['words'] );
 				continue;
 			}
 
@@ -348,6 +458,7 @@ class Dotance_Chat_Indexer {
 			if ( array() === $chunks ) {
 				Dotance_Chat_Vector_Store::delete_post( $post_id );
 				++$result['skipped'];
+				$result['skips'][] = array( $post_id, 'empty', 0 );
 				continue;
 			}
 

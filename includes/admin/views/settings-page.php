@@ -41,6 +41,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<h2><?php esc_html_e( 'Connection', 'dotance-chat' ); ?></h2>
 		<div class="dotance-chat-card">
+			<p><?php esc_html_e( 'Dotance Chat has two jobs for an AI provider: finding the right pages, and writing the answer. One Google Gemini or OpenAI key does both. Anthropic can only write answers, so it needs one of the other two as well.', 'dotance-chat' ); ?></p>
+			<?php require DOTANCE_CHAT_PATH . 'includes/admin/views/readiness.php'; ?>
 			<table class="form-table" role="presentation">
 				<?php foreach ( $catalog as $dotance_chat_id => $dotance_chat_info ) : ?>
 					<?php $dotance_chat_masked = Dotance_Chat_Settings::mask_key( Dotance_Chat_Settings::get_key( $dotance_chat_id ) ); ?>
@@ -76,7 +78,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php endforeach; ?>
 
 				<tr>
-					<th scope="row"><label for="dotance-chat-chat-provider"><?php esc_html_e( 'Answers', 'dotance-chat' ); ?></label></th>
+					<th scope="row"><label for="dotance-chat-chat-provider"><?php esc_html_e( 'Write answers', 'dotance-chat' ); ?></label></th>
 					<td>
 						<select id="dotance-chat-chat-provider" name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'chat_provider' ) ); ?>">
 							<?php foreach ( $catalog as $dotance_chat_id => $dotance_chat_info ) : ?>
@@ -92,7 +94,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</tr>
 
 				<tr>
-					<th scope="row"><label for="dotance-chat-embed-provider"><?php esc_html_e( 'Indexing', 'dotance-chat' ); ?></label></th>
+					<th scope="row"><label for="dotance-chat-embed-provider"><?php esc_html_e( 'Find pages', 'dotance-chat' ); ?></label></th>
 					<td>
 						<select id="dotance-chat-embed-provider" name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'embed_provider' ) ); ?>">
 							<?php foreach ( $catalog as $dotance_chat_id => $dotance_chat_info ) : ?>
@@ -136,7 +138,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<th scope="row"><?php esc_html_e( 'Check', 'dotance-chat' ); ?></th>
 					<td>
 						<button type="button" class="button" id="dotance-chat-test"><?php esc_html_e( 'Test keys', 'dotance-chat' ); ?></button>
-						<span id="dotance-chat-test-result" class="dotance-chat-inline-result"></span>
+						<span id="dotance-chat-test-result" class="dotance-chat-inline-result" role="status"></span>
 						<p class="description"><?php esc_html_e( 'Save first — this tests the stored keys, and it costs nothing.', 'dotance-chat' ); ?></p>
 					</td>
 				</tr>
@@ -354,6 +356,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><label for="dotance-chat-offset-bottom"><?php esc_html_e( 'Keep clear of', 'dotance-chat' ); ?></label></th>
+					<td>
+						<input type="number" id="dotance-chat-offset-bottom" class="small-text" min="0" max="400" step="1"
+							name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'widget_offset_bottom' ) ); ?>"
+							value="<?php echo esc_attr( (string) $settings['widget_offset_bottom'] ); ?>">
+						<?php esc_html_e( 'pixels at the bottom and', 'dotance-chat' ); ?>
+						<label class="screen-reader-text" for="dotance-chat-offset-side"><?php esc_html_e( 'Pixels at the side', 'dotance-chat' ); ?></label>
+						<input type="number" id="dotance-chat-offset-side" class="small-text" min="0" max="200" step="1"
+							name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'widget_offset_side' ) ); ?>"
+							value="<?php echo esc_attr( (string) $settings['widget_offset_side'] ); ?>">
+						<?php esc_html_e( 'at the side', 'dotance-chat' ); ?>
+						<p class="description"><?php esc_html_e( 'Moves the chat button away from a sticky bar or a back-to-top button. For a cookie banner, see the Setup guide.', 'dotance-chat' ); ?></p>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Credit', 'dotance-chat' ); ?></th>
 					<td>
 						<input type="hidden" name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'widget_credit' ) ); ?>" value="0">
@@ -401,7 +418,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<input type="checkbox" value="1"
 								name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'leads_enabled' ) ); ?>"
 								<?php checked( (bool) $settings['leads_enabled'] ); ?>>
-							<?php esc_html_e( 'Offer a contact form when a visitor shows buying intent', 'dotance-chat' ); ?>
+							<?php esc_html_e( 'Offer a contact button when a visitor asks about buying, wants a person, or gets no answer', 'dotance-chat' ); ?>
 						</label>
 					</td>
 				</tr>
@@ -413,6 +430,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 							value="<?php echo esc_attr( (string) $settings['lead_email'] ); ?>"
 							placeholder="<?php echo esc_attr( (string) get_option( 'admin_email' ) ); ?>">
 						<p class="description"><?php esc_html_e( 'Where new leads are emailed. Defaults to the site admin address.', 'dotance-chat' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="dotance-chat-privacy-url"><?php esc_html_e( 'Privacy policy', 'dotance-chat' ); ?></label></th>
+					<td>
+						<input type="url" id="dotance-chat-privacy-url" class="regular-text code"
+							name="<?php echo esc_attr( Dotance_Chat_Settings_Page::field( 'privacy_url' ) ); ?>"
+							value="<?php echo esc_attr( (string) $settings['privacy_url'] ); ?>"
+							placeholder="<?php echo esc_attr( (string) get_privacy_policy_url() ); ?>">
+						<p class="description"><?php esc_html_e( 'Linked from the contact form. Leave empty to use the privacy page set in WordPress, if there is one.', 'dotance-chat' ); ?></p>
 					</td>
 				</tr>
 				<?php

@@ -498,3 +498,78 @@
 	padding-left: 40px;
 	background: url(logo-animated.svg) no-repeat left center / 32px 32px;
 }
+
+/* Index report and owner preview ------------------------------------- */
+
+.dotance-chat-summary:empty,
+#dotance-chat-skips-more:empty {
+	display: none;
+}
+
+.dotance-chat-skips {
+	margin: 12px 0;
+}
+
+.dotance-chat-skips summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.dotance-chat-readiness {
+	margin: 10px 0 4px;
+}
+
+.dotance-chat-wrap .dotance-chat-readiness tbody th {
+	font-weight: 600;
+	padding: 13px 10px;
+}
+
+.dotance-chat-preview {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+	margin-top: 14px;
+}
+
+.dotance-chat-preview > div {
+	min-width: 0;
+	padding: 4px 16px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+}
+
+.dotance-chat-preview h3 {
+	margin-top: 12px;
+}
+
+.dotance-chat-preview-answer {
+	font-size: 14px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.dotance-chat-passage {
+	margin-top: 10px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.dotance-chat-passage-text {
+	color: #50575e;
+	overflow-wrap: anywhere;
+}
+
+.dotance-chat-test-ok,
+.dotance-chat-test-bad {
+	display: block;
+}
+
+.dotance-chat-test-bad {
+	color: #b32d2e;
+}
+
+.dotance-chat-code {
+	overflow-x: auto;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: #f6f7f7;
+}

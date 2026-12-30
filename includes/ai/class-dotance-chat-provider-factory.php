@@ -143,6 +143,35 @@ class Dotance_Chat_Provider_Factory {
 	}
 
 	/**
+	 * Whether each of the two jobs has what it needs, separately.
+	 *
+	 * Finding pages and writing answers can use different providers, so one
+	 * working key says nothing about the other. This only reports what is
+	 * configured; "Test keys" is what asks the provider.
+	 *
+	 * @return array<string,array{label:string,provider:string,model:string,ready:bool,message:string}>
+	 */
+	public static function readiness(): array {
+		$catalog = self::catalog();
+		$out     = array();
+
+		foreach ( array( 'embedder' => 'embed', 'chat' => 'chat' ) as $role => $prefix ) {
+			$provider = 'chat' === $role ? self::chat() : self::embedder();
+			$id       = (string) Dotance_Chat_Settings::get( $prefix . '_provider' );
+
+			$out[ $role ] = array(
+				'label'    => 'chat' === $role ? __( 'Write answers', 'dotance-chat' ) : __( 'Find pages', 'dotance-chat' ),
+				'provider' => (string) ( $catalog[ $id ]['label'] ?? $id ),
+				'model'    => self::model( $prefix . '_model' ),
+				'ready'    => ! is_wp_error( $provider ),
+				'message'  => is_wp_error( $provider ) ? $provider->get_error_message() : __( 'Key saved', 'dotance-chat' ),
+			);
+		}
+
+		return $out;
+	}
+
+	/**
 	 * The options a provider is built with, open to filtering.
 	 *
 	 * @param string              $id      Provider slug.

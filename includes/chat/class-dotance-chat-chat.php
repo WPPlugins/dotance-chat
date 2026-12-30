@@ -35,9 +35,10 @@ class Dotance_Chat_Chat {
 	 * @param string $question   Visitor's question.
 	 * @param string $session_id Session ID; a new one is made when empty.
 	 * @param string $page_url   Page the question was asked from.
+	 * @param bool   $preview    Owner's test mode: explain the answer, log nothing.
 	 * @return array<string,mixed>|WP_Error
 	 */
-	public static function ask( string $question, string $session_id = '', string $page_url = '' ) {
+	public static function ask( string $question, string $session_id = '', string $page_url = '', bool $preview = false ) {
 		$question = trim( wp_strip_all_tags( $question ) );
 
 		if ( '' === $question ) {
@@ -52,7 +53,7 @@ class Dotance_Chat_Chat {
 		$pinned = Dotance_Chat_Pins::match( $question );
 
 		if ( null !== $pinned ) {
-			return self::from_pin( $pinned, $question, $session_id, $page_url );
+			return self::from_pin( $pinned, $question, $session_id, $page_url, 1.0, $preview );
 		}
 
 		if ( Dotance_Chat_Usage::over_budget() ) {
@@ -76,7 +77,7 @@ class Dotance_Chat_Chat {
 		$pinned = Dotance_Chat_Pins::match( $question, (string) ( $found['query_blob'] ?? '' ) );
 
 		if ( null !== $pinned ) {
-			return self::from_pin( $pinned, $question, $session_id, $page_url, $top_score );
+			return self::from_pin( $pinned, $question, $session_id, $page_url, $top_score, $preview );
 		}
 
 		// Nothing cleared the score floor: answer from the site's own words or not
@@ -84,28 +85,34 @@ class Dotance_Chat_Chat {
 		if ( array() === $chunks ) {
 			$answer = self::fallback_message();
 
-			self::log(
-				array(
-					'session_id' => $session_id,
-					'question'   => $question,
-					'answer'     => $answer,
-					'sources'    => array(),
-					'top_score'  => $top_score,
-					'intent'     => 'unanswered',
-					'lang'       => '',
-					'page_url'   => $page_url,
-					'tokens_in'  => 0,
-					'tokens_out' => 0,
-				)
-			);
+			if ( ! $preview ) {
+				self::log(
+					array(
+						'session_id' => $session_id,
+						'question'   => $question,
+						'answer'     => $answer,
+						'sources'    => array(),
+						'top_score'  => $top_score,
+						'intent'     => 'unanswered',
+						'lang'       => '',
+						'page_url'   => $page_url,
+						'tokens_in'  => 0,
+						'tokens_out' => 0,
+					)
+				);
+			}
 
-			return array(
+			$response = array(
 				'answer'     => $answer,
 				'sources'    => array(),
+				'related'    => array(),
 				'intent'     => 'unanswered',
 				'lang'       => '',
 				'session_id' => $session_id,
+				'contact'    => self::contact( 'unanswered', $question ),
 			);
+
+			return $preview ? self::with_preview( $response, 'none', $top_score ) : $response;
 		}
 
 		$provider = Dotance_Chat_Provider_Factory::chat();
@@ -137,49 +144,197 @@ class Dotance_Chat_Chat {
 			$parsed['intent'] = 'unanswered';
 		}
 
+		/*
+		 * Three separate things, never mixed: what was retrieved ($chunks), what
+		 * the model says it used and really was given ($used), and a page that is
+		 * merely close to the subject ($related).
+		 */
+		$allowed  = array_map( 'intval', wp_list_pluck( $chunks, 'id' ) );
+		$used     = self::filter_sources( $parsed['source_ids'], $allowed );
+		$withheld = array() === $used && self::needs_source( $question, $parsed['answer'], $parsed['intent'] );
+
+		// A price or a policy nobody can trace is worse than no answer.
+		if ( $withheld ) {
+			$parsed['answer'] = self::fallback_message();
+			$parsed['intent'] = 'unanswered';
+		}
+
+		$answered = ! in_array( $parsed['intent'], array( 'unanswered', 'handoff' ), true );
+
+		// A refusal, or a request for a person, is not a claim about any page.
+		if ( ! $answered ) {
+			$used = array();
+		}
+
+		$sources = self::sources_for( $used, $chunks );
+		$related = $answered && array() === $used
+			? array_slice( self::sources_for( $allowed, $chunks ), 0, 1 )
+			: array();
+		$usage   = $provider->last_usage();
+
+		// What the Questions report reads. The visitor may still be offered a
+		// contact form below, but that must not hide a question nobody answered.
+		$logged = $parsed['intent'];
+
 		// The model's own reading of the intent is only the first of three signals.
 		if ( Dotance_Chat_Settings::get( 'leads_enabled' ) ) {
 			$parsed['intent'] = Dotance_Chat_Intent::resolve( $parsed['intent'], $question, $turn );
 		}
 
-		$allowed = array_map( 'intval', wp_list_pluck( $chunks, 'id' ) );
-		$used    = self::filter_sources( $parsed['source_ids'], $allowed );
-
-		// A model that cited nothing still used the context it was given.
-		$sources = self::sources_for( array() === $used ? $allowed : $used, $chunks );
-		$usage   = $provider->last_usage();
+		if ( 'unanswered' !== $logged ) {
+			$logged = $parsed['intent'];
+		}
 
 		Dotance_Chat_Usage::record( (int) ( $usage['in'] ?? 0 ), (int) ( $usage['out'] ?? 0 ) );
 
-		self::log(
-			array(
-				'session_id' => $session_id,
-				'question'   => $question,
-				'answer'     => $parsed['answer'],
-				'sources'    => wp_list_pluck( $sources, 'id' ),
-				'top_score'  => $top_score,
-				'intent'     => $parsed['intent'],
-				'lang'       => $parsed['lang'],
-				'page_url'   => $page_url,
-				'tokens_in'  => (int) ( $usage['in'] ?? 0 ),
-				'tokens_out' => (int) ( $usage['out'] ?? 0 ),
-			)
-		);
+		if ( ! $preview ) {
+			self::log(
+				array(
+					'session_id' => $session_id,
+					'question'   => $question,
+					'answer'     => $parsed['answer'],
+					'sources'    => wp_list_pluck( $sources, 'id' ),
+					'top_score'  => $top_score,
+					'intent'     => $logged,
+					'lang'       => $parsed['lang'],
+					'page_url'   => $page_url,
+					'tokens_in'  => (int) ( $usage['in'] ?? 0 ),
+					'tokens_out' => (int) ( $usage['out'] ?? 0 ),
+				)
+			);
+		}
 
-		return array(
+		$response = array(
 			'answer'     => $parsed['answer'],
-			'sources'    => array_map(
-				static function ( $source ) {
-					unset( $source['id'] );
-
-					return $source;
-				},
-				$sources
-			),
+			'sources'    => self::public_links( $sources ),
+			'related'    => self::public_links( $related ),
 			'intent'     => $parsed['intent'],
 			'lang'       => $parsed['lang'],
 			'session_id' => $session_id,
+			'contact'    => self::contact( 'unanswered' === $logged ? 'unanswered' : $parsed['intent'], $question ),
 		);
+
+		return $preview
+			? self::with_preview( $response, 'pages', $top_score, $chunks, $used, $withheld, 'unanswered' === $logged )
+			: $response;
+	}
+
+	/**
+	 * Whether this answer may only be given with a page behind it.
+	 *
+	 * An amount of money in the answer always needs one, in any language. So does
+	 * a question about prices or terms, unless the model already declined it.
+	 *
+	 * @param string $question Visitor's question.
+	 * @param string $answer   The model's answer.
+	 * @param string $intent   The model's intent.
+	 * @return bool
+	 */
+	public static function needs_source( string $question, string $answer, string $intent ): bool {
+		if ( preg_match( '/\p{Sc}\s?\d|\d\s?\p{Sc}|\b(?:usd|eur|gbp|pkr|inr|aed|sar|cad|aud|rs\.?)\s?\d|\d\s?(?:usd|eur|gbp|pkr|inr|aed|sar|cad|aud|dollars?|euros?|rupees?)\b/iu', $answer ) ) {
+			return true;
+		}
+
+		if ( in_array( $intent, array( 'unanswered', 'handoff' ), true ) ) {
+			return false;
+		}
+
+		/**
+		 * Filter the words that mark a question as being about terms or policy.
+		 *
+		 * An answer to such a question is withheld when the AI names no page for it.
+		 *
+		 * @param string[] $keywords Whole words or phrases.
+		 */
+		$policy = (array) apply_filters(
+			'dotance_chat_policy_keywords',
+			array( 'refund', 'refunds', 'return policy', 'returns policy', 'money back', 'warranty', 'guarantee', 'cancel', 'cancellation', 'policy', 'terms' )
+		);
+
+		return Dotance_Chat_Intent::asks_price( $question ) || Dotance_Chat_Intent::has_word( $question, $policy );
+	}
+
+	/**
+	 * Which contact action suits this exchange, if any.
+	 *
+	 * The widget words its button from this. An empty string means no button.
+	 *
+	 * @param string $intent   Intent, with "unanswered" taking precedence.
+	 * @param string $question Visitor's question.
+	 * @return string '', 'quote', 'person', 'question' or 'reply'.
+	 */
+	private static function contact( string $intent, string $question ): string {
+		if ( ! Dotance_Chat_Settings::get( 'leads_enabled' ) || 'info' === $intent ) {
+			return '';
+		}
+
+		// Asking for a person rarely matches any page, so the AI may never have been
+		// asked. The words are enough.
+		if ( 'handoff' === $intent || Dotance_Chat_Intent::asks_person( $question ) ) {
+			return 'person';
+		}
+
+		if ( Dotance_Chat_Intent::asks_price( $question ) ) {
+			return 'quote';
+		}
+
+		return 'unanswered' === $intent ? 'question' : 'reply';
+	}
+
+	/**
+	 * Links as a visitor may see them: a title and an address, no internal ids.
+	 *
+	 * @param array<int,array{id:int,title:string,url:string}> $links Links.
+	 * @return array<int,array{title:string,url:string}>
+	 */
+	private static function public_links( array $links ): array {
+		return array_map(
+			static function ( $link ) {
+				unset( $link['id'] );
+
+				return $link;
+			},
+			$links
+		);
+	}
+
+	/**
+	 * Add the owner's explanation to a response. Never sent to a visitor.
+	 *
+	 * @param array<string,mixed>            $response  Visitor's response.
+	 * @param string                         $match     'pin', 'pages' or 'none'.
+	 * @param float                          $top_score Best similarity found.
+	 * @param array<int,array<string,mixed>> $chunks    Passages sent to the model.
+	 * @param int[]                          $used      Validated citations.
+	 * @param bool                           $withheld  Whether an unsourced answer was replaced.
+	 * @param bool                           $declined  Whether the question went unanswered.
+	 * @return array<string,mixed>
+	 */
+	private static function with_preview( array $response, string $match, float $top_score, array $chunks = array(), array $used = array(), bool $withheld = false, bool $declined = false ): array {
+		$passages = array();
+
+		foreach ( $chunks as $chunk ) {
+			$text = (string) ( $chunk['content'] ?? '' );
+
+			$passages[] = array(
+				'title'   => (string) ( $chunk['title'] ?? '' ),
+				'url'     => (string) ( $chunk['url'] ?? '' ),
+				'post_id' => (int) ( $chunk['post_id'] ?? 0 ),
+				'score'   => round( (float) ( $chunk['score'] ?? 0 ), 3 ),
+				'cited'   => in_array( (int) $chunk['id'], $used, true ),
+				'excerpt' => function_exists( 'mb_substr' ) ? mb_substr( $text, 0, 280 ) : substr( $text, 0, 280 ),
+			);
+		}
+
+		$response['preview'] = array(
+			'match'     => $match,
+			'top_score' => round( $top_score, 3 ),
+			'withheld'  => $withheld,
+			'declined'  => $declined,
+			'passages'  => $passages,
+		);
+
+		return $response;
 	}
 
 	/**
@@ -190,38 +345,46 @@ class Dotance_Chat_Chat {
 	 * @param string              $session_id Session ID.
 	 * @param string              $page_url   Page.
 	 * @param float               $top_score  Retrieval score, when one was computed.
+	 * @param bool                $preview    Owner's test mode.
 	 * @return array<string,mixed>
 	 */
-	private static function from_pin( array $pin, string $question, string $session_id, string $page_url, float $top_score = 1.0 ): array {
-		Dotance_Chat_Pins::count_hit( (int) $pin['id'] );
+	private static function from_pin( array $pin, string $question, string $session_id, string $page_url, float $top_score = 1.0, bool $preview = false ): array {
 
 		$intent = Dotance_Chat_Settings::get( 'leads_enabled' )
 			? Dotance_Chat_Intent::resolve( 'info', $question, 1 )
 			: 'info';
 
-		self::log(
-			array(
-				'session_id' => $session_id,
-				'question'   => $question,
-				'answer'     => $pin['answer'],
-				'sources'    => array(),
-				'top_score'  => $top_score,
-				'intent'     => $intent,
-				'lang'       => '',
-				'page_url'   => $page_url,
-				'tokens_in'  => 0,
-				'tokens_out' => 0,
-			)
-		);
+		if ( ! $preview ) {
+			Dotance_Chat_Pins::count_hit( (int) $pin['id'] );
 
-		return array(
+			self::log(
+				array(
+					'session_id' => $session_id,
+					'question'   => $question,
+					'answer'     => $pin['answer'],
+					'sources'    => array(),
+					'top_score'  => $top_score,
+					'intent'     => $intent,
+					'lang'       => '',
+					'page_url'   => $page_url,
+					'tokens_in'  => 0,
+					'tokens_out' => 0,
+				)
+			);
+		}
+
+		$response = array(
 			'answer'     => $pin['answer'],
 			'sources'    => array(),
+			'related'    => array(),
 			'intent'     => $intent,
 			'lang'       => '',
 			'session_id' => $session_id,
 			'pinned'     => true,
+			'contact'    => self::contact( $intent, $question ),
 		);
+
+		return $preview ? self::with_preview( $response, 'pin', $top_score ) : $response;
 	}
 
 	/**
